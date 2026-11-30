@@ -14,12 +14,6 @@
     "announcement_bar_Repe8b": {
       "type": "announcement-bar",
       "blocks": {
-        "message_WnpJje": {
-          "type": "message",
-          "settings": {
-            "text": "<a href=\"https://beobasta.rs/collections/black-friday\" title=\"https://beobasta.rs/collections/black-friday\">&nbsp;🔥Black Friday u Beobašti je počeo - pogledaj ponudu</a>"
-          }
-        },
         "message_XxtWTN": {
           "type": "message",
           "disabled": true,
@@ -42,7 +36,6 @@
         }
       },
       "block_order": [
-        "message_WnpJje",
         "message_XxtWTN",
         "message_WzNUdj",
         "message_4cTUg8"

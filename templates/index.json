@@ -22,7 +22,7 @@
             "mobile_text_position": "place-self-end-start text-start",
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
             "content_max_width": 600,
-            "button_1_text": " POGLEDAJ PONUDU ",
+            "button_1_text": " POGLEDAJ PONUDU ovde",
             "button_1_link": "shopify://collections",
             "button_1_style": "solid",
             "button_1_background": "#ddb957",

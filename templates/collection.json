@@ -34,7 +34,7 @@
       "name": "t:sections.custom_liquid.presets.custom_liquid.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": false,
+        "separate_section_with_border": true,
         "remove_vertical_spacing": true,
         "remove_horizontal_spacing": false,
         "liquid": "{%- assign bb_now = 'now' | date: '%s' | plus: 0 -%}\n{%- if bb_now < 1798585199 -%}\n<div class=\"bb-ny-strip\" style=\"font-family:var(--text-font-family,'Archivo'),sans-serif;margin:16px auto 24px;max-width:1200px;padding:14px 20px;background:#fbecee;border:1px solid #f1c4ca;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;color:#2f346e;text-align:center\">\n  <span style=\"font-family:var(--heading-font-family,'Archivo Narrow'),sans-serif;flex:none;background:#c8102e;color:#fff;font-weight:700;font-size:26px;line-height:1;padding:12px 14px;border-radius:8px\">-25%</span>\n  <div style=\"line-height:1.3\">\n    <div style=\"font-family:var(--heading-font-family,'Archivo Narrow'),sans-serif;font-size:21px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#c8102e\">🎁 Novogodišnji popust na sve proizvode</div>\n    <div style=\"font-size:14px;opacity:.85\">Popust se obračunava automatski, samo dodaj proizvode u korpu.</div>\n  </div>\n  \n</div>\n{%- endif -%}",

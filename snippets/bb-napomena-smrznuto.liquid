@@ -1,13 +1,22 @@
 {%- comment -%}
-  Napomena za smrznute proizvode (custom.is_frozen, ne na svezem vocu). Ledeno plava traka, bela pulsirajuca pahuljica, plavo telo, belo dugme; ceo baner je link. Iznad dugmeta Dodaj u korpu.
+  Napomena za smrznute proizvode (custom.is_frozen, ne na svezem vocu). Ledeno plava traka, bela pulsirajuca pahuljica, plavo telo, belo dugme; ceo baner je link. Iznad dugmeta Dodaj u korpu. Gvozdje+ paket ima poseban tekst.
 {%- endcomment -%}
+{%- liquid
+  assign bb_title = 'Napomena: smrznut proizvod'
+  assign bb_text = 'Ovaj proizvod je smrznut i dostavljamo ga <strong>isključivo našim vozilima.</strong> Nemoj ga dodavati u korpu ukoliko nisi u <strong>Beogradu, Novom Sadu i okolini.</strong>'
+  case product.handle
+    when 'gvozdje-paket'
+      assign bb_title = 'Napomena: paket sadrži 1 smrznut proizvod'
+      assign bb_text = '<strong>Sok od spanaća</strong> u ovom paketu je smrznut i dostavljamo ga isključivo našim vozilima. Ako nisi u <strong>Beogradu, Novom Sadu i okolini</strong>, paket ti stiže <strong>bez njega, po umanjenoj ceni.</strong>'
+  endcase
+-%}
 <a class="bb-frozen-note" href="https://beobasta.rs/pages/nacin-placanja-i-troskovi-transporta">
   <span class="bb-frozen-note__head">
     <span class="bb-frozen-note__ico" aria-hidden="true">&#10052;&#xFE0E;</span>
-    <span class="bb-frozen-note__title">Napomena: smrznut proizvod</span>
+    <span class="bb-frozen-note__title">{{ bb_title }}</span>
   </span>
   <span class="bb-frozen-note__body">
-    <span class="bb-frozen-note__p">Ovaj proizvod je smrznut i dostavljamo ga <strong>isključivo našim vozilima.</strong> Nemoj ga dodavati u korpu ukoliko nisi u <strong>Beogradu, Novom Sadu i okolini.</strong></span>
+    <span class="bb-frozen-note__p">{{ bb_text }}</span>
     <span class="bb-frozen-note__lnk">Proveri ovde sve lokacije u zoni dostave</span>
   </span>
 </a>

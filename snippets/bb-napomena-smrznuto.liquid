@@ -1,0 +1,33 @@
+{%- comment -%}
+  Napomena za smrznute proizvode (custom.is_frozen). Renderuje se u product.json i product.caj.json, iznad dugmeta Dodaj u korpu.
+  Fontovi su iz teme: naslov = heading font (Archivo Narrow), tekst = body font (Archivo).
+{%- endcomment -%}
+<div class="bb-frozen-note" role="note">
+  <div class="bb-frozen-note__head">
+    <span class="bb-frozen-note__icon" aria-hidden="true">!</span>
+    <span class="bb-frozen-note__title">Napomena: smrznut proizvod</span>
+  </div>
+  <div class="bb-frozen-note__body">
+    <p class="bb-frozen-note__text">Ovaj proizvod je u smrznutom stanju i dostavljamo ga <strong>isključivo našim vozilima.</strong></p>
+    <p class="bb-frozen-note__text"><strong>Nemoj ga dodavati u korpu ukoliko nisi u zoni dostave</strong> našim vozilima, jer ti ne može biti isporučen.</p>
+    <a class="bb-frozen-note__btn" href="https://beobasta.rs/pages/nacin-placanja-i-troskovi-transporta">Pogledaj zone dostave &rarr;</a>
+  </div>
+</div>
+<style>
+  {{ settings.heading_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ settings.text_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  .bb-frozen-note{--bb-head:var(--heading-font-family,'Archivo Narrow'),sans-serif;--bb-body:var(--text-font-family,'Archivo'),sans-serif;margin:0 0 14px;border-radius:12px;overflow:hidden;background:#2E346E;color:#fff;box-shadow:0 3px 10px rgba(46,52,110,.18);border:2px solid #e5372a;font-family:var(--bb-body)}
+  .bb-frozen-note__head{display:flex;align-items:center;gap:10px;background:#e5372a;padding:9px 14px}
+  .bb-frozen-note__icon{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#fff;color:#e5372a;display:flex;align-items:center;justify-content:center;font-family:var(--bb-head);font-size:19px;font-weight:700;line-height:1}
+  .bb-frozen-note__title{font-family:var(--bb-head);font-size:20px;font-weight:700;line-height:1.1;text-transform:uppercase;letter-spacing:.01em;color:#fff}
+  .bb-frozen-note__body{padding:12px 14px 14px}
+  .bb-frozen-note__text{margin:0 0 8px;font-family:var(--bb-body);font-size:15px;line-height:1.4;color:#fff;letter-spacing:0}
+  .bb-frozen-note__text strong{color:#fff;font-weight:700}
+  .bb-frozen-note__btn{display:block;margin-top:10px;padding:9px 12px;border-radius:8px;background:#fff;color:#2E346E !important;text-align:center;font-family:var(--bb-head);font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-decoration:none !important}
+  .bb-frozen-note__btn:hover{background:#f3f3f3}
+  @media (max-width:749px){
+    .bb-frozen-note__title{font-size:18px}
+    .bb-frozen-note__text{font-size:14px}
+    .bb-frozen-note__btn{font-size:15px}
+  }
+</style>

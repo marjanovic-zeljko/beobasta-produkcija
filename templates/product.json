@@ -96,6 +96,12 @@
         "bogos_io_free_gift_gift_thumbnail_view_VGbHaC": {
           "type": "shopify://apps/bogos-io-free-gift/blocks/gift-thumbnail-view/0432bba6-720a-4e95-be5a-b868386f7aa6",
           "settings": {}
+        },
+        "liquid_bb_napomena": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{%- assign bb_fz = product.metafields.custom.is_frozen -%}{%- if bb_fz == true or bb_fz == 'true' or bb_fz.value == true -%}{%- render 'bb-napomena-smrznuto' -%}{%- endif -%}"
+          }
         }
       },
       "block_order": [
@@ -104,6 +110,7 @@
         "price",
         "quantity_selector",
         "liquid_qamtib",
+        "liquid_bb_napomena",
         "buy_buttons",
         "payment_terms",
         "separator",

@@ -98,7 +98,7 @@
         "liquid_bb_napomena": {
           "type": "liquid",
           "settings": {
-            "liquid": "{%- assign bb_fz = product.metafields.custom.is_frozen -%}{%- if bb_fz == true or bb_fz == 'true' or bb_fz.value == true -%}{%- render 'bb-napomena-smrznuto' -%}{%- endif -%}"
+            "liquid": "{%- assign bb_fz = product.metafields.custom.is_frozen -%}{%- assign bb_fr = product.metafields.custom.is_fresh -%}{%- assign bb_su = product.metafields.custom.sveze_ubrano -%}{%- assign bb_fresh = false -%}{%- if bb_fr == true or bb_fr == 'true' or bb_fr.value == true or bb_su == true or bb_su == 'true' or bb_su.value == true -%}{%- assign bb_fresh = true -%}{%- endif -%}{%- if bb_fresh == false -%}{%- if bb_fz == true or bb_fz == 'true' or bb_fz.value == true -%}{%- render 'bb-napomena-smrznuto' -%}{%- endif -%}{%- endif -%}"
           }
         }
       },

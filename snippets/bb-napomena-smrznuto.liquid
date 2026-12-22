@@ -1,5 +1,5 @@
 {%- comment -%}
-  Napomena za smrznute proizvode (custom.is_frozen), varijanta 3: plava, crvena traka, bela pulsirajuca pahuljica, ceo baner je link. Iznad dugmeta Dodaj u korpu.
+  Napomena za smrznute proizvode (custom.is_frozen, ne na svezem vocu). Ledeno plava traka, bela pulsirajuca pahuljica, plavo telo, belo dugme; ceo baner je link. Iznad dugmeta Dodaj u korpu.
 {%- endcomment -%}
 <a class="bb-frozen-note" href="https://beobasta.rs/pages/nacin-placanja-i-troskovi-transporta">
   <span class="bb-frozen-note__head">
@@ -8,21 +8,22 @@
   </span>
   <span class="bb-frozen-note__body">
     <span class="bb-frozen-note__p">Ovaj proizvod je smrznut i dostavljamo ga <strong>isključivo našim vozilima.</strong> Nemoj ga dodavati u korpu ukoliko nisi u <strong>Beogradu, Novom Sadu i okolini.</strong></span>
-    <span class="bb-frozen-note__lnk">Klikni ovde da pogledaš na kojim lokacijama isporučujemo smrznute proizvode</span>
+    <span class="bb-frozen-note__lnk">Proveri ovde sve lokacije u zoni dostave</span>
   </span>
 </a>
 <style>
   {{ settings.heading_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
   {{ settings.text_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  .bb-frozen-note{display:block;margin:0 0 14px;border:0;box-shadow:none;border-radius:10px;overflow:hidden;background:#2E346E;color:#fff !important;text-decoration:none !important;font-family:var(--text-font-family,'Archivo'),sans-serif;transition:transform .15s,box-shadow .15s}
+  .bb-frozen-note{display:block;margin:0 0 14px;border:2px solid #8FD3F7;box-shadow:none;border-radius:12px;overflow:hidden;background:#2E346E;color:#fff !important;text-decoration:none !important;font-family:var(--text-font-family,'Archivo'),sans-serif;transition:transform .15s,box-shadow .15s}
   .bb-frozen-note:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(46,52,110,.25)}
-  .bb-frozen-note__head{display:flex;align-items:center;gap:10px;background:#e5372a;padding:7px 14px}
-  .bb-frozen-note__ico{flex:0 0 auto;display:inline-block;color:#fff;font-size:26px;line-height:1;font-family:Arial,sans-serif;animation:bbFrozenPulse 1.6s ease-in-out infinite}
+  .bb-frozen-note__head{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#E3F6FF 0%,#B5E5FC 55%,#8FD3F7 100%);padding:7px 14px}
+  .bb-frozen-note__ico{flex:0 0 auto;display:inline-block;color:#fff;font-size:26px;line-height:1;font-family:Arial,sans-serif;text-shadow:0 0 2px #2E346E,0 0 6px rgba(46,52,110,.55);animation:bbFrozenPulse 1.6s ease-in-out infinite}
   @keyframes bbFrozenPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
   @media (prefers-reduced-motion:reduce){.bb-frozen-note__ico{animation:none}}
-  .bb-frozen-note__title{font-family:var(--heading-font-family,'Archivo Narrow'),sans-serif;font-weight:700;font-size:18px;line-height:1.1;text-transform:uppercase;letter-spacing:.01em;color:#fff}
+  .bb-frozen-note__title{font-family:var(--heading-font-family,'Archivo Narrow'),sans-serif;font-weight:700;font-size:18px;line-height:1.1;text-transform:uppercase;letter-spacing:.01em;color:#2E346E}
   .bb-frozen-note__body{display:block;padding:10px 14px 12px}
-  .bb-frozen-note__p{display:block;font-size:14px;line-height:1.45;color:#fff}
+  .bb-frozen-note__p{display:block;font-size:16px;line-height:1.45;color:#fff}
   .bb-frozen-note__p strong{font-weight:700;color:#fff}
-  .bb-frozen-note__lnk{display:block;margin-top:6px;font-size:14px;line-height:1.4;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:2px}
+  .bb-frozen-note__lnk{display:block;margin-top:10px;padding:9px 12px;border-radius:8px;background:#fff;color:#2E346E;text-align:center;font-family:var(--heading-font-family,'Archivo Narrow'),sans-serif;font-size:16px;line-height:1.25;font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+  .bb-frozen-note:hover .bb-frozen-note__lnk{background:#f3f3f3}
 </style>

@@ -642,7 +642,8 @@
         "phone_label": "Kontakt telefon - ⚠️ PAŽLJIVO UPISATI ",
         "phone_tooltip": "Ukoliko pogrešno ukucate broj telefona nećemo biti u mogućnosti da vam pošaljemo porudžbinu niti da vas kontaktiramo.",
         "email_label": "E-mail - ⚠️ PAŽLJIVO UPISATI ",
-        "field_tooltip_helper_text": "Na ovu adresu stiže potvrda porudžbine"
+        "field_tooltip_helper_text": "Na ovu adresu stiže potvrda porudžbine",
+        "optional_postal_code_label": "Poštanski broj (opciono)"
       },
       "marketing": {
         "accept_marketing_checkbox_label": "Primaj novosti i ponude na email.",
@@ -707,14 +708,31 @@
         "address_address2_blank": "Unesi stan, sprat i sl.",
         "email_blank": "Unesi e-mail adresu",
         "delivery_line_detail_changed": "Neki podaci o dostavi su se možda promenili. Proveri način dostave i pokušaj ponovo.",
-        "shipping_method_invalid_phone_number": "Ispravi broj telefona u adresi za dostavu da vidiš dostupne načine dostave."
+        "shipping_method_invalid_phone_number": "Ispravi broj telefona u adresi za dostavu da vidiš dostupne načine dostave.",
+        "address_zip_blank": "Unesi poštanski broj",
+        "address_zip_too_long": "Poštanski broj je predugačak",
+        "address_zip_invalid_for_country": "Unesi ispravan poštanski broj",
+        "address_zip_invalid_for_province": "Unesi ispravan poštanski broj",
+        "address_zip_invalid_for_country_and_province": "Unesi ispravan poštanski broj",
+        "address_zip_contains_emojis": "Poštanski broj ne može da sadrži emotikone",
+        "address_zip_contains_mathematical_symbols": "Poštanski broj ne može da sadrži matematičke simbole",
+        "address_zip_invalid": "Unesi ispravan poštanski broj"
       },
       "wallets": {
         "errors": {
           "missing": {
             "city": "Molimo vas unesite samo Opštinu (npr. Zemun)",
             "address1": "Unesi adresu",
-            "address2": "Unesi stan, sprat i sl."
+            "address2": "Unesi stan, sprat i sl.",
+            "zip": "Unesi poštanski broj",
+            "billing_zip": "Unesi poštanski broj za adresu za naplatu"
+          },
+          "invalid": {
+            "postal_code": "Unesi ispravan poštanski broj",
+            "billing_zip": "Unesi ispravan poštanski broj za adresu za naplatu"
+          },
+          "formatting": {
+            "postal_code_contains_emoji": "Obriši emotikone iz poštanskog broja"
           }
         }
       },
@@ -732,6 +750,9 @@
           "change_shipping_method_link_label": "Promeni način dostave"
         }
       }
+    },
+    "addresses": {
+      "postal_code": "Poštanski broj"
     }
   },
   "customer_accounts": {

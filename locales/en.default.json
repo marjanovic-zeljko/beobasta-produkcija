@@ -696,12 +696,15 @@
         "address_street_name_blank": "Unesi naziv ulice",
         "address_street_number_blank": "Unesi kućni broj",
         "address_line2_blank": "Unesi stan, sprat i sl.",
-        "address_address2_blank": "Unesi stan, sprat i sl."
+        "address_address2_blank": "Unesi stan, sprat i sl.",
+        "email_blank": "Unesi e-mail adresu"
       },
       "wallets": {
         "errors": {
           "missing": {
-            "city": "Molimo vas unesite samo Opštinu (npr. Zemun)"
+            "city": "Molimo vas unesite samo Opštinu (npr. Zemun)",
+            "address1": "Unesi adresu",
+            "address2": "Unesi stan, sprat i sl."
           }
         }
       },

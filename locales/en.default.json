@@ -625,7 +625,8 @@
         "optional_phone_label": "Broj telefona",
         "phone_label": "Kontakt telefon - ⚠️ PAŽLJIVO UPISATI ",
         "phone_tooltip": "Ukoliko pogrešno ukucate broj telefona nećemo biti u mogućnosti da vam pošaljemo porudžbinu niti da vas kontaktiramo.",
-        "email_label": "E-mail - ⚠️ PAŽLJIVO UPISATI "
+        "email_label": "E-mail - ⚠️ PAŽLJIVO UPISATI ",
+        "field_tooltip_helper_text": "Na ovu adresu stiže potvrda porudžbine"
       },
       "marketing": {
         "accept_marketing_checkbox_label": "Primaj novosti i ponude na email.",

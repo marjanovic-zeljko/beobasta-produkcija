@@ -672,7 +672,8 @@
         "field_tooltip_helper_text": "Na ovu adresu stiže potvrda porudžbine",
         "optional_postal_code_label": "Poštanski broj (opciono)",
         "email_or_phone_placeholder": "E-mail ili broj mobilnog telefona",
-        "phone_country_code_label": "Pozivni broj zemlje"
+        "phone_country_code_label": "Pozivni broj zemlje",
+        "field_tooltip_accessibility_label": "Više informacija o tome za šta koristimo tvoje kontakt podatke"
       },
       "marketing": {
         "accept_marketing_checkbox_label": "Primaj novosti i ponude na email.",
@@ -821,6 +822,9 @@
       },
       "artifact_errors": {
         "artifact_dissatisfaction_without_violation": "Došlo je do greške pri obradi porudžbine. Pokušaj ponovo za nekoliko minuta."
+      },
+      "tooltip": {
+        "accessibility_label_context": "Više informacija: {{ context }}"
       }
     },
     "addresses": {

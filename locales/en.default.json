@@ -529,7 +529,9 @@
         "back_to_cart": "Vrati se u korpu",
         "choose_billing_address": "Izaberi adresu za plaćanje",
         "contact_us_html": "Kontaktirajte nas za više informacija",
-        "finalize_order_accessibility_label": "Završi porudžbinu"
+        "finalize_order_accessibility_label": "Završi porudžbinu",
+        "submit_order_button_label": "Potvrdi porudžbinu",
+        "submit": "Potvrdi"
       },
       "payment_summary": {
         "free_label": "BESPLATNO"
@@ -563,7 +565,8 @@
         "return_to_store_link_label": "Nastavi sa kupovinom",
         "contact_us": "Kontaktirajte nas",
         "contact_us_lowercase": "Kontaktirajte nas",
-        "confirmed": "Potvrđeno"
+        "confirmed": "Potvrđeno",
+        "order_updates_submit_subscription": "Potvrdi"
       },
       "order_summary": {
         "free_total_label": "📦",
@@ -686,6 +689,11 @@
       },
       "online_store_chat": {
         "title": "Pišite nam"
+      },
+      "post_purchase": {
+        "components": {
+          "submit": "Potvrdi"
+        }
       }
     }
   },

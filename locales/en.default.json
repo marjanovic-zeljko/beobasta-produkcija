@@ -913,6 +913,16 @@
         "first_name": "Ime",
         "last_name": "Prezime"
       }
+    },
+    "account_menu": {
+      "signed_out_state": {
+        "sheet_title": "Prijavi se ili napravi nalog"
+      }
+    },
+    "sign_in": {
+      "step_one": {
+        "subheading_with_sign_in_options": "Prijavi se ili napravi nalog"
+      }
     }
   },
   "pagefly": {

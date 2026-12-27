@@ -607,7 +607,8 @@
           "other": "Ukupno {{count}} proizvoda"
         },
         "cart_does_not_meet_discount_requirements_notice": "Nažalost, ovaj kod ne važi za proizvod ili neki od prozvoda koji se nalazi u porudžbini.",
-        "updated_shipping_method": "Način dostave je promenjen: {{ shipping_method }}"
+        "updated_shipping_method": "Način dostave je promenjen: {{ shipping_method }}",
+        "shopping_cart_label": "Korpa"
       },
       "shipping": {
         "free_rate_label": "📦",
@@ -784,6 +785,9 @@
     },
     "addresses": {
       "postal_code": "Poštanski broj"
+    },
+    "page_titles": {
+      "shopping_cart": "Tvoja korpa"
     }
   },
   "customer_accounts": {

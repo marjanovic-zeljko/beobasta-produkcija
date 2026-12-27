@@ -608,7 +608,12 @@
         "title": "Dostava",
         "shipping_method_title": "Način dostave",
         "delivery_title": "Dostava",
-        "shipping_address_title": "Pošalji na adresu"
+        "shipping_address_title": "Pošalji na adresu",
+        "different_shipping_method_summary": "Unesi drugu adresu za dostavu da vidiš dostupne načine dostave",
+        "invalid_shipping_method_summary": "Unesi ispravnu adresu za dostavu da vidiš dostupne načine dostave",
+        "method_summary": {
+          "incomplete_address_entered": "Unesi celu adresu za dostavu da vidiš dostupne načine dostave"
+        }
       },
       "shop_policies": {
         "shipping_policy": "Informacije u vezi transporta i dostave",
@@ -678,7 +683,19 @@
         "address_city_blank": "Unesite opštinu",
         "reduction_code_code_not_found": "Unesi tačan kod za popust ili poklon karticu",
         "reduction_code_discount_not_found": "Unesi tačan kod za popust",
-        "sms_marketing_phone_invalid": "Unesi ispravan broj telefona"
+        "sms_marketing_phone_invalid": "Unesi ispravan broj telefona",
+        "handle_phone_invalid": "Unesi ispravan broj telefona",
+        "handle_email_invalid": "Unesi ispravnu e-mail adresu",
+        "email_invalid": "Unesi ispravnu e-mail adresu",
+        "email_or_phone_blank": "Unesi e-mail ili broj telefona",
+        "email_or_phone_invalid": "Unesi ispravan e-mail ili broj mobilnog telefona",
+        "address_first_name_blank": "Unesi ime",
+        "address_last_name_blank": "Unesi prezime",
+        "address_address1_blank": "Unesi adresu",
+        "address_address1_postal_code_only": "Unesi ulicu i kućni broj",
+        "address_street_name_blank": "Unesi naziv ulice",
+        "address_street_number_blank": "Unesi kućni broj",
+        "address_line2_blank": "Unesi stan, sprat i sl."
       },
       "wallets": {
         "errors": {

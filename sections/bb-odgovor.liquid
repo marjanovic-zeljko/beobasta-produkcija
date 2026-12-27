@@ -16,6 +16,9 @@
   .bbo-btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--n);color:#fff;border:0;border-radius:30px;padding:15px;font-size:14px;text-transform:uppercase;letter-spacing:.16em;cursor:pointer;text-decoration:none}
   .bbo-btn.alt{background:#fff;color:var(--n);box-shadow:inset 0 0 0 2px var(--n);margin-bottom:10px}
   .bbo-btn[disabled]{opacity:.5;cursor:default}
+  .bbo-chip{display:block;text-align:center;font-size:14px;color:var(--n);background:#f4f4f8;border-radius:20px;padding:8px 14px;margin:0 auto 14px;width:max-content;max-width:100%;box-sizing:border-box}
+  .bbo-skip{display:block;margin:12px auto 0;background:none;border:0;color:#555;font-size:14px;text-decoration:underline;cursor:pointer}
+  .bbo h1 + textarea{margin-top:8px}
   .bbo-ok{font-size:14px;color:rgb(48,122,7);text-align:center;margin:0 0 12px}
   .bbo-opt{display:flex;align-items:center;gap:12px;border:1px solid #dfe0ea;border-radius:12px;padding:14px 16px;margin:0 0 9px;font-size:15.5px;color:#1c1c1c;text-decoration:none}
   .bbo-opt .e{font-size:19px;width:24px;text-align:center}.bbo-opt .t{flex:1}.bbo-opt .a{color:var(--n);font-size:20px}
@@ -86,24 +89,32 @@
     var drugo = r===5;
     if (!drugo && !already){ base.komentar=''; send(base); try{ sessionStorage.setItem(key,'1'); }catch(e){} }
     var tip = tipFor(r, tot);
-    var cartBtn = '<a class="bbo-btn" href="/cart">Vrati se u korpu</a>';
-    box.innerHTML = drugo
-      ? '<div class="bbo-big" aria-hidden="true">✏️</div><h1>Šta te je sprečilo?</h1><p class="bbo-sub">Napiši nam u par reči. Svaki odgovor pažljivo čitamo.</p>'
-        + '<textarea id="bbo-k" placeholder="Napiši šta te je sprečilo" aria-label="Šta te je sprečilo"></textarea><button type="button" class="bbo-btn alt" id="bbo-s">Pošalji odgovor</button>' + cartBtn
-      : '<div class="bbo-big" aria-hidden="true">🙏</div><h1>Hvala ti!</h1><p class="bbo-sub">'+esc(C.hvala)+'</p>'
+    var sentDrugo = false;
+    function step2(withKom){
+      box.innerHTML = '<div class="bbo-big" aria-hidden="true">🙏</div><h1>Hvala ti!</h1><p class="bbo-sub">'
+        + esc(withKom ? 'Mnogo ti hvala na komentaru. Svaki pažljivo pročitamo.' : C.hvala) + '</p>'
         + (tip ? '<div class="bbo-tip">'+tip+'</div>' : '')
-        + '<textarea id="bbo-k" placeholder="Hoćeš da dodaš nešto? (nije obavezno)" aria-label="Komentar"></textarea><button type="button" class="bbo-btn alt" id="bbo-s">Pošalji komentar</button>' + cartBtn;
-    var s = document.getElementById('bbo-s'), k = document.getElementById('bbo-k');
-    s.addEventListener('click', function(){
+        + '<a class="bbo-btn" href="/cart">Vrati se u korpu</a>';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    box.innerHTML = '<div class="bbo-chip">'+O[r][0]+' '+esc(O[r][1])+'</div>'
+      + '<h1>'+(drugo ? 'Šta te je sprečilo?' : 'Hoćeš nešto da dodaš?')+'</h1>'
+      + '<textarea id="bbo-k" placeholder="'+(drugo?'Napiši u par reči':'Napiši u par reči (nije obavezno)')+'" aria-label="Komentar"></textarea>'
+      + '<button type="button" class="bbo-btn" id="bbo-s">Pošalji komentar</button>'
+      + '<button type="button" class="bbo-skip" id="bbo-p">Preskoči</button>';
+    var k = document.getElementById('bbo-k');
+    document.getElementById('bbo-s').addEventListener('click', function(){
       var v = k.value.trim();
-      if (!v && !drugo) { k.focus(); return; }
+      if (!v) { k.focus(); return; }
       var d = {}; for (var x in base) d[x]=base[x];
       d.komentar = v;
       if (!drugo) d.stranica = 'mejl-napustena-korpa (komentar)';
-      send(d);
-      s.disabled = true; k.disabled = true;
-      var ok = document.createElement('p'); ok.className='bbo-ok'; ok.textContent = 'Primili smo, mnogo ti hvala! 💛';
-      s.parentNode.insertBefore(ok, s.nextSibling);
+      send(d); sentDrugo = true;
+      step2(true);
+    });
+    document.getElementById('bbo-p').addEventListener('click', function(){
+      if (drugo && !already && !sentDrugo){ var d = {}; for (var x in base) d[x]=base[x]; d.komentar=''; send(d); try{ sessionStorage.setItem(key,'1'); }catch(e){} }
+      step2(false);
     });
   });
 })();

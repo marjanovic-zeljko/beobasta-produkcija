@@ -674,7 +674,8 @@
         "same_billing_address_label": "Ista kao adresa za isporuku",
         "different_billing_address_label": "Koristi drugačiju adresu za naplatu",
         "markets_pro_disclaimer_privacy_policy": "Politika privatnosti",
-        "markets_pro_disclaimer_express_privacy_policy": "Politika privatnosti"
+        "markets_pro_disclaimer_express_privacy_policy": "Politika privatnosti",
+        "shipping_rate_updated": "Dostupni načini dostave su ažurirani. Potvrdi izbor pre nego što završiš porudžbinu."
       },
       "stock": {
         "item_label": {
@@ -704,7 +705,9 @@
         "address_street_number_blank": "Unesi kućni broj",
         "address_line2_blank": "Unesi stan, sprat i sl.",
         "address_address2_blank": "Unesi stan, sprat i sl.",
-        "email_blank": "Unesi e-mail adresu"
+        "email_blank": "Unesi e-mail adresu",
+        "delivery_line_detail_changed": "Neki podaci o dostavi su se možda promenili. Proveri način dostave i pokušaj ponovo.",
+        "shipping_method_invalid_phone_number": "Ispravi broj telefona u adresi za dostavu da vidiš dostupne načine dostave."
       },
       "wallets": {
         "errors": {
@@ -721,6 +724,12 @@
       "post_purchase": {
         "components": {
           "submit": "Potvrdi"
+        }
+      },
+      "review": {
+        "blocks": {
+          "shipping_method_title": "Način dostave",
+          "change_shipping_method_link_label": "Promeni način dostave"
         }
       }
     }

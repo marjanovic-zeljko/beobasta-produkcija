@@ -806,7 +806,8 @@
           "message": "Osveži stranicu ili pokušaj ponovo za nekoliko minuta",
           "action": {
             "cta": "Osveži stranicu"
-          }
+          },
+          "request_id": "ID zahteva: {{requestId}}"
         }
       },
       "payment_errors": {

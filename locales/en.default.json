@@ -19,53 +19,53 @@
     "page": "Stranica {{ page }}",
     "home": "Početna",
     "accessibility": {
-      "skip_to_content": "Skip to content",
-      "pagination": "Pagination navigation",
+      "skip_to_content": "Pređi na sadržaj",
+      "pagination": "Navigacija kroz strane",
       "go_to_page": "Idi na stranicu {{ index }}",
       "go_to_item": "Idi na proizvod {{ index }}",
-      "item_nth_of_count": "Proizvod {{ index }} of {{ count }}",
+      "item_nth_of_count": "Proizvod {{ index }} od {{ count }}",
       "navigate_to_next_section": "Idi na sledeću sekciju",
       "drag": "Prevuci",
       "close": "Zatvori",
       "next": "Sledeće",
       "previous": "Prethodno",
-      "play_video": "Play video",
-      "mute_video": "Mute video",
-      "unmute_video": "Unmute video",
+      "play_video": "Pusti video",
+      "mute_video": "Isključi zvuk",
+      "unmute_video": "Uključi zvuk",
       "rss_feed": "RSS feed"
     },
     "breadcrumb": {
-      "label": "Breadcrumb",
+      "label": "Putanja",
       "home": "Početna",
       "shop": "Prodavnica"
     },
     "label": {
       "color": "Boja",
-      "white": "White",
-      "size": "Size"
+      "white": "Bela",
+      "size": "Veličina"
     },
     "social": {
-      "follow_on": "Follow on {{ social_media }}",
-      "share": "Share",
-      "share_on": "Share on {{ social_media }}",
-      "share_email": "Share by email"
+      "follow_on": "Prati nas na {{ social_media }}",
+      "share": "Podeli",
+      "share_on": "Podeli na {{ social_media }}",
+      "share_email": "Pošalji mejlom"
     },
     "rating": {
-      "info": "{{ rating_value }} out of {{ rating_max }} stars"
+      "info": "{{ rating_value }} od {{ rating_max }} zvezdica"
     },
     "reviews": {
-      "title": "Reviews"
+      "title": "Recenzije"
     },
     "newsletter": {
       "email": "E-mail",
       "subscribe": "Prijavi se",
-      "notify_me": "Notify me",
+      "notify_me": "Obavesti me",
       "subscribed_successfully": "Uspešno si se prijavio na naš newsletter."
     },
     "localization": {
       "country": "Država",
       "language": "Jezik",
-      "change_country_accessibility_text": "Change country or currency",
+      "change_country_accessibility_text": "Promeni državu ili valutu",
       "change_language_accessibility_text": "Promeni jezik"
     },
     "privacy_banner": {
@@ -73,27 +73,27 @@
       "decline": "Odbij"
     },
     "form": {
-      "max_characters": "{{ max_chars }} characters max"
+      "max_characters": "Najviše {{ max_chars }} karaktera"
     },
     "on_boarding": {
       "blog_post_category": "Kategorija",
       "blog_post_title": "Blog tekst",
-      "blog_post_excerpt": "Write text about your blog post.",
+      "blog_post_excerpt": "Napiši tekst o svom blog postu.",
       "product_vendor": "Vendor",
       "product_title": "Proizvod",
-      "product_description": "Write text about your product.",
+      "product_description": "Napiši tekst o svom proizvodu.",
       "collection_title": "Kolekcija"
     }
   },
   "header": {
     "general": {
       "account": "Nalog",
-      "login": "Login",
+      "login": "Prijava",
       "search": "Pretraži",
       "cart": "Korpa",
-      "primary_navigation": "Primary navigation",
-      "secondary_navigation": "Secondary navigation",
-      "menu": "Navigation menu"
+      "primary_navigation": "Glavni meni",
+      "secondary_navigation": "Sporedni meni",
+      "menu": "Meni"
     }
   },
   "product": {
@@ -101,29 +101,29 @@
       "description": "Opis",
       "view_details": "Vidi detalje",
       "add_to_cart_button": "Dodaj u korpu",
-      "pre_order_button": "Pre-order",
+      "pre_order_button": "Poruči unapred",
       "sold_out_button": "Trenutno nedostupno",
       "unavailable_button": "Nedostupno",
-      "choose_options": "Choose options",
+      "choose_options": "Izaberi opcije",
       "added_to_cart": "Dodato u korpu!",
       "sold_out_badge": "Trenutno nedostupno",
       "on_sale_badge": "Na popustu",
       "discount_badge_html": "Uštedi {{ savings }}",
       "sku": "SKU:",
-      "variant": "Variant",
-      "view_in_space": "View in your space",
-      "taxes_included": "Tax included.",
-      "taxes_excluded": "Tax excluded.",
-      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Shipping calculated</a> at checkout",
-      "size_chart": "Size chart",
+      "variant": "Varijanta",
+      "view_in_space": "Pogledaj u svom prostoru",
+      "taxes_included": "PDV uključen.",
+      "taxes_excluded": "Bez PDV-a.",
+      "shipping_policy_html": "<a href=\"{{ link }}\" class=\"link\">Dostava</a> se obračunava pri plaćanju",
+      "size_chart": "Tabela veličina",
       "available_colors_count": {
-        "one": "{{ count }} color available",
-        "other": "{{ count }} colors available"
+        "one": "{{ count }} boja dostupna",
+        "other": "Dostupno boja: {{ count }}"
       }
     },
     "gallery": {
-      "close": "Close gallery",
-      "zoom": "Zoom picture",
+      "close": "Zatvori galeriju",
+      "zoom": "Uvećaj sliku",
       "error": "Fotografija ne može da se učita"
     },
     "price": {
@@ -137,49 +137,49 @@
       "increase_quantity": "Povećaj količinu",
       "decrease_quantity": "Smanji količinu",
       "minimum_of": "Minimalna količina: {{ min }}",
-      "maximum_of": "Maximum of {{ max }}",
-      "increment_of": "Increment of {{ step }}",
-      "cannot_add_more": "You cannot add more"
+      "maximum_of": "Najviše {{ max }}",
+      "increment_of": "Po {{ step }} komada",
+      "cannot_add_more": "Ne možeš dodati više"
     },
     "volume_pricing": {
-      "title": "Volume pricing",
+      "title": "Cene za veće količine",
       "minimum": "{{ minimum_quantity }}+",
-      "price_at_each": "{{ price }}/ea"
+      "price_at_each": "{{ price }}/kom"
     },
     "rating_count": {
-      "zero": "No reviews",
-      "one": "{{ count }} review",
-      "other": "{{ count }} reviews"
+      "zero": "Nema recenzija",
+      "one": "{{ count }} recenzija",
+      "other": "Recenzija: {{ count }}"
     },
     "inventory": {
       "in_stock": "Na stanju",
-      "low_stock": "Only a few units left",
+      "low_stock": "Ostalo je još samo par komada",
       "in_stock_with_quantity_count": {
-        "one": "{{ count }} in stock",
-        "other": "{{ count }} in stock"
+        "one": "{{ count }} na stanju",
+        "other": "{{ count }} na stanju"
       },
       "out_of_stock": "Nema na stanju",
       "oversell_stock": "Re-stocking soon",
-      "incoming_stock": "Re-stocking on {{ next_incoming_date }}",
+      "incoming_stock": "Ponovo na stanju {{ next_incoming_date }}",
       "low_stock_with_quantity_count": {
-        "one": "Only {{count}} unit left",
-        "other": "Only {{count}} units left"
+        "one": "Ostao je još samo {{count}} komad",
+        "other": "Ostalo je još samo {{count}} komada"
       }
     },
     "store_availability": {
-      "view_store_info": "View store information",
-      "check_other_stores": "Check availability at other stores",
-      "pick_up_available": "Pickup available",
-      "pick_up_currently_unavailable": "Pickup currently unavailable",
-      "pick_up_available_at": "Pickup available at {{ location_name }}",
-      "pick_up_unavailable_at": "Pickup currently unavailable at {{ location_name }}"
+      "view_store_info": "Podaci o prodavnici",
+      "check_other_stores": "Proveri dostupnost u drugim prodavnicama",
+      "pick_up_available": "Moguće lično preuzimanje",
+      "pick_up_currently_unavailable": "Lično preuzimanje trenutno nije moguće",
+      "pick_up_available_at": "Moguće lično preuzimanje: {{ location_name }}",
+      "pick_up_unavailable_at": "Lično preuzimanje trenutno nije moguće: {{ location_name }}"
     }
   },
   "collection": {
     "general": {
-      "empty_collection": "This collection is empty",
+      "empty_collection": "Ova kolekcija je prazna",
       "all_collections": "Sve kolekcije",
-      "no_collections": "This store does not contain any collection.",
+      "no_collections": "Trenutno nema kolekcija.",
       "continue_shopping": "Nastavi kupovinu"
     },
     "products_count": {
@@ -191,9 +191,9 @@
       "filter_button": "Filter",
       "clear_filters": "Izbriši sve",
       "apply_filters": "Vidi rezultate",
-      "sort_by": "Sort by",
-      "remove_filter": "Promeni filter \"{{ name }}\"",
-      "no_results": "No products match those filters.",
+      "sort_by": "Sortiraj",
+      "remove_filter": "Ukloni filter \"{{ name }}\"",
+      "no_results": "Nijedan proizvod ne odgovara izabranim filterima.",
       "price_range_to": "do",
       "price_filter_from": "Od",
       "price_filter_to": "Do",
@@ -203,7 +203,7 @@
   },
   "blog": {
     "general": {
-      "empty_blog": "This blog does not contain any articles yet.",
+      "empty_blog": "Na blogu još nema tekstova.",
       "back_to_home": "Nazad na početnu",
       "view": "Pogledaj",
       "all_posts": "Svi tekstovi",
@@ -213,20 +213,20 @@
       "written_by": "Napisao {{ author }}",
       "visit_author_website": "Visit author's website",
       "share": "Podeli",
-      "tags": "Tags"
+      "tags": "Oznake"
     },
     "comments": {
-      "leave_comment": "Leave a comment",
-      "moderated": "All comments are moderated before being published.",
-      "name": "Name",
+      "leave_comment": "Ostavi komentar",
+      "moderated": "Komentari se objavljuju nakon odobrenja.",
+      "name": "Ime",
       "email": "E-mail",
-      "message": "Message",
-      "submit": "Submit",
-      "comment_sent": "Your comment has been sent. We will publish it in a little while, as our blog is moderated.",
-      "comment_published": "Your comment has been published.",
+      "message": "Poruka",
+      "submit": "Pošalji",
+      "comment_sent": "Tvoj komentar je poslat. Objavićemo ga uskoro, jer komentare odobravamo.",
+      "comment_published": "Tvoj komentar je objavljen.",
       "count": {
-        "one": "{{ count }} comment",
-        "other": "{{ count }} comments"
+        "one": "{{ count }} komentar",
+        "other": "Komentara: {{ count }}"
       }
     }
   },
@@ -247,110 +247,110 @@
   },
   "customer": {
     "account": {
-      "title": "Your account",
-      "tagline": "View all your orders and manage your account information.",
+      "title": "Tvoj nalog",
+      "tagline": "Pogledaj svoje porudžbine i uredi podatke naloga.",
       "orders": "Orders",
-      "primary_address": "Primary address",
+      "primary_address": "Glavna adresa",
       "manage_addresses": "Manage",
       "logout": "Logout",
-      "no_orders": "You haven't placed any orders yet.",
+      "no_orders": "Još nemaš porudžbina.",
       "continue_shopping": "Nastavi sa kupovinom"
     },
     "login": {
-      "title": "Login",
+      "title": "Prijava",
       "instructions": "Unesti svoj email i šifru da bi se prijavili:",
       "email": "E-mail",
-      "password": "Password",
-      "submit": "Login",
-      "forgot_password": "Forgot your password?",
-      "no_account": "Don't have an account?",
-      "sign_up": "Sign up"
+      "password": "Lozinka",
+      "submit": "Prijavi se",
+      "forgot_password": "Zaboravio/la si lozinku?",
+      "no_account": "Nemaš nalog?",
+      "sign_up": "Registruj se"
     },
     "recover_password": {
-      "title": "Recover password",
-      "instructions": "Enter your email to recover your password:",
+      "title": "Nova lozinka",
+      "instructions": "Upiši svoj email da dobiješ novu lozinku:",
       "email": "E-mail",
       "submit": "Recover",
-      "remember_password": "Remember your password?",
-      "back_to_login": "Back to login",
-      "success_message": "An e-mail has been sent to your address with instructions to reset your password."
+      "remember_password": "Setio/la si se lozinke?",
+      "back_to_login": "Nazad na prijavu",
+      "success_message": "Poslali smo ti mejl sa uputstvom za novu lozinku."
     },
     "register": {
-      "title": "Sign up",
-      "instructions": "Please fill in the information below:",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Registracija",
+      "instructions": "Popuni podatke ispod:",
+      "first_name": "Ime",
+      "last_name": "Prezime",
       "email": "E-mail",
-      "password": "Password",
-      "accepts_marketing": "Register to our newsletter",
-      "submit": "Create account",
-      "already_have_account": "Already have an account?",
-      "login": "Login"
+      "password": "Lozinka",
+      "accepts_marketing": "Prijavi me na newsletter",
+      "submit": "Napravi nalog",
+      "already_have_account": "Već imaš nalog?",
+      "login": "Prijavi se"
     },
     "activate_account": {
-      "title": "Activate account",
-      "instructions": "Enter a password to create your account:",
-      "password": "Password",
-      "password_confirmation": "Password confirmation",
+      "title": "Aktiviraj nalog",
+      "instructions": "Upiši lozinku da napraviš nalog:",
+      "password": "Lozinka",
+      "password_confirmation": "Ponovi lozinku",
       "submit": "Activate",
-      "cancel": "Cancel"
+      "cancel": "Otkaži"
     },
     "reset_password": {
-      "title": "Reset password",
-      "instructions": "Enter a new password:",
-      "password": "Password",
-      "password_confirmation": "Password confirmation",
-      "submit": "Reset"
+      "title": "Nova lozinka",
+      "instructions": "Upiši novu lozinku:",
+      "password": "Lozinka",
+      "password_confirmation": "Ponovi lozinku",
+      "submit": "Sačuvaj"
     },
     "order": {
-      "order": "Order",
-      "order_name": "Order {{name}}",
-      "view_details": "View order details",
-      "back": "Back to account",
-      "created_at": "Order placed on {{created_at}}",
+      "order": "Porudžbina",
+      "order_name": "Porudžbina {{name}}",
+      "view_details": "Detalji porudžbine",
+      "back": "Nazad na nalog",
+      "created_at": "Poručeno {{created_at}}",
       "date": "Date",
       "payment_status": "Payment status",
       "fulfillment_status": "Fulfillment status",
-      "cancelled_on": "Cancelled on {{date}}. Reason: {{reason}}",
-      "product": "Product",
-      "quantity": "Quantity",
-      "fulfillment_with_number": "Your order has been sent on {{date}}. Track the shipment with number {{tracking_number}}.",
-      "fulfillment": "Your order has been sent on {{date}}.",
+      "cancelled_on": "Otkazano {{date}}. Razlog: {{reason}}",
+      "product": "Proizvod",
+      "quantity": "Količina",
+      "fulfillment_with_number": "Porudžbina je poslata {{date}}. Broj za praćenje pošiljke: {{tracking_number}}.",
+      "fulfillment": "Porudžbina je poslata {{date}}.",
       "track_shipment": "Track shipment",
       "subtotal": "Ukupno",
-      "discount": "Discount",
-      "shipping": "Shipping",
+      "discount": "Popust",
+      "shipping": "Dostava",
       "taxes_included": "Taxes included",
       "taxes_excluded": "Taxes excluded",
       "total_duties": "Duties",
       "refunded_amount": "Refunded amount",
       "total": "Ukupno",
-      "shipping_address": "Shipping address",
-      "billing_address": "Billing address"
+      "shipping_address": "Adresa za dostavu",
+      "billing_address": "Adresa za račun"
     },
     "addresses": {
       "title": "Addresses",
-      "no_addresses": "You haven't saved any addresses yet.",
-      "add_address": "Add address",
-      "edit_address": "Edit address",
-      "save_address": "Save address",
-      "edit": "Edit",
-      "delete": "Delete",
-      "default_address": "Default address",
-      "address_title": "Address {{ position }}",
-      "delete_confirm": "Remove this address? Once confirmed, this action cannot be undone.",
-      "fill_form": "Please fill in the information below:",
-      "first_name": "First name",
-      "last_name": "Last name",
-      "company": "Company",
-      "phone": "Phone number",
-      "address1": "Address 1",
-      "address2": "Address 2",
-      "city": "City",
-      "zip": "Zip code",
-      "country": "Country",
+      "no_addresses": "Još nemaš sačuvanih adresa.",
+      "add_address": "Dodaj adresu",
+      "edit_address": "Izmeni adresu",
+      "save_address": "Sačuvaj adresu",
+      "edit": "Izmeni",
+      "delete": "Obriši",
+      "default_address": "Glavna adresa",
+      "address_title": "Adresa {{ position }}",
+      "delete_confirm": "Obrisati ovu adresu? Ovo ne može da se poništi.",
+      "fill_form": "Popuni podatke ispod:",
+      "first_name": "Ime",
+      "last_name": "Prezime",
+      "company": "Firma",
+      "phone": "Broj telefona",
+      "address1": "Adresa",
+      "address2": "Stan, sprat (opciono)",
+      "city": "Grad",
+      "zip": "Poštanski broj",
+      "country": "Država",
       "province": "Province",
-      "set_default": "Set as default address"
+      "set_default": "Postavi kao glavnu adresu"
     }
   },
   "cart": {
@@ -358,12 +358,12 @@
       "title": "Korpa",
       "empty": "Tvoja korpa je prazna",
       "continue_shopping": "Nastavi kupovinu",
-      "weight": "Weight",
+      "weight": "Težina",
       "subtotal": "Ukupno",
       "total": "Ukupno",
       "taxes_and_shipping_policy_at_checkout_html": "Informacije u vezi transporta i cena dostave dostupne su klikom <a href=\"{{ link }}\" class=\"link\">OVDE.</a> ",
       "taxes_included_but_shipping_at_checkout": "Cene dostave i transporta dostupne su",
-      "taxes_included_and_shipping_policy_html": "Tax included. <a href=\"{{ link }}\" class=\"link\">Shipping</a> calculated at checkout.",
+      "taxes_included_and_shipping_policy_html": "PDV uključen. <a href=\"{{ link }}\" class=\"link\">Dostava</a> se obračunava pri plaćanju.",
       "taxes_and_shipping_at_checkout": "cene dostave i transporta",
       "add_order_note": "Klikni OVDE ukoliko imaš da dodaš neku napomenu u vezi adrese i dostave 📩",
       "edit_order_note": "Izmeni napomenu",
@@ -371,7 +371,7 @@
       "save_note": "Sačuvaj napomenu",
       "note_placeholder": "Ako imaš napomenu u vezi porudžbine/dostave upiši je ovde sada.",
       "view_cart": "Pogledaj korpu",
-      "update_cart": "Update cart",
+      "update_cart": "Ažuriraj korpu",
       "checkout": "Završi porudžbinu",
       "we_accept": "We accept"
     },
@@ -390,15 +390,15 @@
       "limit_reached_html": "Čestitamo! 🎉 Ostvario si besplatnu dostavu ako je tvoja adresa u zoni dostave našim vozilima."
     },
     "shipping_estimator": {
-      "estimate_shipping": "Estimate shipping",
-      "country": "Country",
+      "estimate_shipping": "Izračunaj dostavu",
+      "country": "Država",
       "province": "Province",
-      "zip": "Zip code",
+      "zip": "Poštanski broj",
       "estimate": "Estimate",
       "no_results": "Ne dostavljamo do navedene adrese. Ako misliš da je u pitanju greška, kontaktiraj nas na e-mail.",
-      "one_result": "There is one shipping rate for your address:",
-      "multiple_results": "There are several shipping rates for your address:",
-      "error": "One or more error occurred while retrieving shipping rates:"
+      "one_result": "Za tvoju adresu postoji jedna cena dostave:",
+      "multiple_results": "Za tvoju adresu postoji više cena dostave:",
+      "error": "Došlo je do greške pri računanju dostave:"
     },
     "discount": {
       "label": "Kod za popust",
@@ -430,60 +430,60 @@
   },
   "gift_card": {
     "general": {
-      "title": "Here's your gift card",
-      "copy": "Copy",
-      "print": "Print"
+      "title": "Tvoja poklon kartica",
+      "copy": "Kopiraj",
+      "print": "Štampaj"
     },
     "issued": {
       "amount": "Amount: {{ initial_value }}",
-      "remaining_amount": "Remaining amount: {{ balance }} out of {{ initial_value }}",
-      "redeem_instructions": "Use this code to redeem your gift card at checkout:",
-      "code": "Gift card code",
+      "remaining_amount": "Preostalo: {{ balance }} od {{ initial_value }}",
+      "redeem_instructions": "Upiši ovaj kod pri plaćanju da iskoristiš poklon karticu:",
+      "code": "Kod poklon kartice",
       "copied": "Copied!",
-      "expires_on": "Expires on: {{ expires_on }}",
-      "expired": "Your gift card has expired or has been disabled.",
-      "scan": "Or scan this QR code",
-      "add_to_apple_wallet": "Add to Apple Wallet"
+      "expires_on": "Važi do: {{ expires_on }}",
+      "expired": "Tvoja poklon kartica je istekla ili je isključena.",
+      "scan": "Ili skeniraj ovaj QR kod",
+      "add_to_apple_wallet": "Dodaj u Apple Wallet"
     },
     "recipient": {
-      "checkbox": "I want to send this as a gift",
-      "email_label": "Recipient email",
-      "name_label": "Recipient name (optional)",
-      "send_on_label": "Send on (optional)",
-      "message_label": "Message (optional)"
+      "checkbox": "Želim da ovo pošaljem kao poklon",
+      "email_label": "Email primaoca",
+      "name_label": "Ime primaoca (opciono)",
+      "send_on_label": "Pošalji dana (opciono)",
+      "message_label": "Poruka (opciono)"
     }
   },
   "password": {
     "general": {
       "follow_us": "Zaprati nas",
       "powered_by": "Pokreće",
-      "store_owner": "Store owner?",
-      "login": "Login"
+      "store_owner": "Vlasnik prodavnice?",
+      "login": "Prijava"
     },
     "storefront_access": {
-      "enter_password": "Enter password",
-      "store_access": "Store access",
-      "instructions": "Enter password below to access the store:",
-      "password": "Password",
-      "enter_store": "Enter the store"
+      "enter_password": "Upiši lozinku",
+      "store_access": "Pristup prodavnici",
+      "instructions": "Upiši lozinku za pristup prodavnici:",
+      "password": "Lozinka",
+      "enter_store": "Uđi u prodavnicu"
     }
   },
   "sections": {
     "before_after": {
-      "not_enough_blocks": "To show before/after comparison, add more blocks in the section.",
-      "percentage_shown": "Percentage of after photo shown",
-      "cursor_accessibility_text": "Use the left and right arrow keys to navigate between before and after photos."
+      "not_enough_blocks": "Za poređenje pre/posle dodaj još blokova u sekciju.",
+      "percentage_shown": "Procenat prikazane fotografije „posle“",
+      "cursor_accessibility_text": "Koristi strelice levo i desno za poređenje fotografija pre i posle."
     },
     "countdown_timer": {
-      "expires_accessibility_text": "This offer expires on {{expiration_date}}",
-      "days": "Day",
-      "hours": "Hrs",
+      "expires_accessibility_text": "Ponuda ističe {{expiration_date}}",
+      "days": "Dana",
+      "hours": "Sati",
       "minutes": "Min",
-      "seconds": "Sec",
-      "days_long": "Day",
+      "seconds": "Sek",
+      "days_long": "Dana",
       "hours_long": "Hours",
-      "minutes_long": "Min",
-      "seconds_long": "Sec"
+      "minutes_long": "Minuta",
+      "seconds_long": "Sekundi"
     },
     "shop_the_look": {
       "view_products": "Vidi proizvode",
@@ -491,18 +491,18 @@
     },
     "quick_order_list": {
       "products": "Proizvodi",
-      "variants": "Variants",
+      "variants": "Varijante",
       "quantity": "Količina",
       "price": "Cena",
       "total": "Ukupno",
       "remove": "Ukloni",
-      "quantity_rules": "Quantity rules",
-      "volume_pricing": "Volume pricing",
-      "volume_pricing_available": "Volume pricing available",
-      "show_variants": "Show variants",
-      "minimum_of": "Minimum: {{ min }}",
-      "maximum_of": "Maximum: {{ max }}",
-      "increment_of": "Increment: {{ step }}",
+      "quantity_rules": "Pravila za količinu",
+      "volume_pricing": "Cene za veće količine",
+      "volume_pricing_available": "Dostupne cene za veće količine",
+      "show_variants": "Prikaži varijante",
+      "minimum_of": "Najmanje: {{ min }}",
+      "maximum_of": "Najviše: {{ max }}",
+      "increment_of": "Korak: {{ step }}",
       "view_cart": "Vidi korpu",
       "remove_all": "Ukloni sve",
       "item_count": {
@@ -918,46 +918,46 @@
   "pagefly": {
     "products": {
       "product": {
-        "regular_price": "Regular price",
-        "sold_out": "Sold out",
+        "regular_price": "Redovna cena",
+        "sold_out": "Rasprodato",
         "unavailable": "Unavailable",
         "on_sale": "Sale",
-        "quantity": "Quantity",
-        "add_to_cart": "Add to cart",
-        "back_to_collection": "Back to {{ title }}",
-        "view_details": "View details"
+        "quantity": "Količina",
+        "add_to_cart": "Dodaj u korpu",
+        "back_to_collection": "Nazad na {{ title }}",
+        "view_details": "Pogledaj detalje"
       }
     },
     "article": {
-      "tags": "Tags:",
-      "all_topics": "All topics",
-      "by_author": "by {{ author }}",
-      "posted_in": "Posted in",
-      "read_more": "Read more",
-      "back_to_blog": "Back to {{ title }}"
+      "tags": "Oznake:",
+      "all_topics": "Sve teme",
+      "by_author": "autor: {{ author }}",
+      "posted_in": "Objavljeno u",
+      "read_more": "Pročitaj više",
+      "back_to_blog": "Nazad na {{ title }}"
     },
     "comments": {
-      "title": "Leave a comment",
-      "name": "Name",
+      "title": "Ostavi komentar",
+      "name": "Ime",
       "email": "Email",
-      "message": "Message",
-      "post": "Post comment",
-      "moderated": "Please note, comments must be approved before they are published",
-      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
-      "success": "Your comment was posted successfully! Thank you!",
+      "message": "Poruka",
+      "post": "Pošalji komentar",
+      "moderated": "Komentari se objavljuju nakon odobrenja",
+      "success_moderated": "Tvoj komentar je poslat. Objavićemo ga uskoro, jer komentare odobravamo.",
+      "success": "Tvoj komentar je objavljen. Hvala!",
       "comments_with_count": {
-        "one": "{{ count }} comment",
-        "other": "{{ count }} comments"
+        "one": "{{ count }} komentar",
+        "other": "Komentara: {{ count }}"
       }
     },
     "password_page": {
-      "login_form_message": "Enter store using password:",
-      "login_form_password_label": "Password",
-      "login_form_password_placeholder": "Your password",
-      "login_form_submit": "Enter",
+      "login_form_message": "Uđi u prodavnicu pomoću lozinke:",
+      "login_form_password_label": "Lozinka",
+      "login_form_password_placeholder": "Tvoja lozinka",
+      "login_form_submit": "Uđi",
       "signup_form_email_label": "Email",
-      "signup_form_success": "We will send you an email right before we open!",
-      "password_link": "Enter using password"
+      "signup_form_success": "Poslaćemo ti mejl čim otvorimo!",
+      "password_link": "Uđi pomoću lozinke"
     }
   }
 }

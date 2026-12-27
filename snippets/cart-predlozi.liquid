@@ -60,6 +60,9 @@
                 continue
               endif
               assign cena = p.price | times: odnos | divided_by: 100
+              if p.compare_at_price > p.price
+                assign cena = p.price
+              endif
               if cena < fali or cena > gornja
                 continue
               endif
@@ -165,7 +168,7 @@
 {%- capture dugme -%}{{ s.predlozi_dugme | default: '+ Dodaj' | escape }}{%- endcapture -%}
 {%- if rezim == 'dopuna' -%}
   {%- assign prvi = all_products[ruke[0]] -%}
-  {%- assign prva_cena = prvi.price | times: odnos | divided_by: 100 | money -%}
+  {%- if prvi.compare_at_price > prvi.price -%}{%- assign prva_cena = prvi.price | money -%}{%- else -%}{%- assign prva_cena = prvi.price | times: odnos | divided_by: 100 | money -%}{%- endif -%}
   {%- capture prvi_ime -%}<b>{{ prvi.title | escape }}</b>{%- endcapture -%}
   <div class="bb-dopuna" data-bb-predlozi="dopuna">
     <p class="bb-dopuna__tekst">{{ s.dopuna_tekst | default: 'Dodaj [proizvod] za [cena] i dostava je BESPLATNA' | escape | replace: '[proizvod]', prvi_ime | replace: '[cena]', prva_cena | replace: 'BESPLATNA', '<b>BESPLATNA</b>' }}</p>
@@ -175,7 +178,7 @@
         {%- if p.featured_media -%}<a href="{{ p.url }}">{{ p.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: p.title }}</a>{%- endif -%}
         <div>
           <a href="{{ p.url }}" class="bb-dopuna__ime product-title {% if settings.product_card_text_font == 'heading' %}h6{% endif %}">{{ p.title }}</a>
-          <div class="bb-predlozi__cena">{%- if odnos < 100 -%}<span class="bb-cena-akcija">{{ p.price | times: odnos | divided_by: 100 | money }}</span> <s class="bb-cena-stara">{{ p.price | money }}</s>{%- else -%}{{ p.price | money }}{%- endif -%}</div>
+          <div class="bb-predlozi__cena">{%- if p.compare_at_price > p.price -%}<span class="bb-cena-akcija">{{ p.price | money }}</span> <s class="bb-cena-stara">{{ p.compare_at_price | money }}</s>{%- elsif odnos < 100 -%}<span class="bb-cena-akcija">{{ p.price | times: odnos | divided_by: 100 | money }}</span> <s class="bb-cena-stara">{{ p.price | money }}</s>{%- else -%}{{ p.price | money }}{%- endif -%}</div>
         </div>
         <product-form>
           {%- form 'product', p -%}
@@ -199,7 +202,7 @@
         <div class="bb-predlozi__karta">
           {%- if p.featured_media -%}<a href="{{ p.url }}">{{ p.featured_media | image_url: width: 300 | image_tag: loading: 'lazy', alt: p.title }}</a>{%- endif -%}
           <a href="{{ p.url }}" class="bb-predlozi__ime product-title {% if settings.product_card_text_font == 'heading' %}h6{% endif %}">{{ p.title }}</a>
-          <div class="bb-predlozi__cena">{%- if odnos < 100 -%}<span class="bb-cena-akcija">{{ p.price | times: odnos | divided_by: 100 | money }}</span> <s class="bb-cena-stara">{{ p.price | money }}</s>{%- else -%}{{ p.price | money }}{%- endif -%}</div>
+          <div class="bb-predlozi__cena">{%- if p.compare_at_price > p.price -%}<span class="bb-cena-akcija">{{ p.price | money }}</span> <s class="bb-cena-stara">{{ p.compare_at_price | money }}</s>{%- elsif odnos < 100 -%}<span class="bb-cena-akcija">{{ p.price | times: odnos | divided_by: 100 | money }}</span> <s class="bb-cena-stara">{{ p.price | money }}</s>{%- else -%}{{ p.price | money }}{%- endif -%}</div>
           <product-form>
             {%- form 'product', p -%}
               <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">

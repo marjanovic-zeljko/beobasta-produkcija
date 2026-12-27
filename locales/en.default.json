@@ -528,7 +528,7 @@
         "cart": "Korpa",
         "back_to_cart": "Vrati se u korpu",
         "choose_billing_address": "Izaberi adresu za plaćanje",
-        "contact_us_html": "Kontaktirajte nas za više informacija",
+        "contact_us_html": "Kontaktiraj nas za više informacija",
         "finalize_order_accessibility_label": "Završi porudžbinu",
         "submit_order_button_label": "Potvrdi porudžbinu",
         "submit": "Potvrdi",
@@ -579,7 +579,7 @@
         "contact_information_title": "Kontakt",
         "payment_method_title": "Metoda plaćanja",
         "billing_address_title": "Adresa za naplatu",
-        "contact_us_html": "Treba vam pomoć? {{ contact_us }}",
+        "contact_us_html": "Treba ti pomoć? {{ contact_us }}",
         "shipping_address_title": "Adresa za dostavu",
         "marker": {
           "shipping": "Adresa za dostavu"
@@ -711,13 +711,13 @@
         "address_title": "Ulica",
         "address1_label": "Ulica",
         "address2_label": "Stan, sprat, apartman, itd. (opciono)",
-        "optional_address2_label": "Upišite samo broj ulice, nemojte upisivati broj stana",
+        "optional_address2_label": "Upiši samo broj ulice, ne upisuj broj stana",
         "postal_code_label": "Poštanski broj",
         "postal_code_placeholder": "Poštasnki broj",
         "city_label": "Upisati puno ime opštine na srpskom jeziku (ne koristiti skraćenice)⚠️",
         "optional_phone_label": "Broj telefona",
         "phone_label": "Kontakt telefon - ⚠️ PAŽLJIVO UPISATI ",
-        "phone_tooltip": "Ukoliko pogrešno ukucate broj telefona nećemo biti u mogućnosti da vam pošaljemo porudžbinu niti da vas kontaktiramo.",
+        "phone_tooltip": "Ako pogrešno ukucaš broj telefona, nećemo moći da ti pošaljemo porudžbinu niti da te kontaktiramo.",
         "email_label": "E-mail - ⚠️ PAŽLJIVO UPISATI ",
         "field_tooltip_helper_text": "Na ovu adresu stiže potvrda porudžbine",
         "optional_postal_code_label": "Poštanski broj (opciono)",
@@ -739,8 +739,8 @@
         "sms": {
           "disclaimer": {
             "privacy_policy": "Politika privatnosti",
-            "description_html": "Prijavom putem SMS-a, saglasni ste da primate periodične automatske marketinške poruke (uključujući podsetnike za napuštenu korpu) na dostavljeni broj telefona. Pristanak nije uslov za kupovinu. Odgovorite sa STOP za odjavu ili POMOC za pomoć. Učestalost poruka varira. Mogu se primeniti standardni troškovi prenosa podataka i poruka operatera. Pogledajte našu <a href=\"https://beobasta.rs/pages/politika-privatnosti\">Politiku privatnosti</a>.",
-            "description_transactional_html": "Prijavom putem SMS-a, saglasni ste da primate periodične automatske marketinške poruke (uključujući podsetnike za napuštenu korpu) na dostavljeni broj telefona. Pristanak nije uslov za kupovinu. Odgovorite sa STOP za odjavu ili POMOC za pomoć. Učestalost poruka varira. Mogu se primeniti standardni troškovi prenosa podataka i poruka operatera. Pogledajte našu <a href=\"https://beobasta.rs/pages/politika-privatnosti\">Politiku privatnosti</a>."
+            "description_html": "Prijavom putem SMS-a pristaješ da primaš povremene automatske marketinške poruke (uključujući podsetnike za napuštenu korpu) na upisani broj telefona. Pristanak nije uslov za kupovinu. Odgovori sa STOP za odjavu ili POMOC za pomoć. Učestalost poruka varira. Mogu se primeniti standardni troškovi poruka i prenosa podataka kod operatera. Pogledaj našu <a href=\"https://beobasta.rs/pages/politika-privatnosti\">Politiku privatnosti</a>.",
+            "description_transactional_html": "Prijavom putem SMS-a pristaješ da primaš povremene automatske marketinške poruke (uključujući podsetnike za napuštenu korpu) na upisani broj telefona. Pristanak nije uslov za kupovinu. Odgovori sa STOP za odjavu ili POMOC za pomoć. Učestalost poruka varira. Mogu se primeniti standardni troškovi poruka i prenosa podataka kod operatera. Pogledaj našu <a href=\"https://beobasta.rs/pages/politika-privatnosti\">Politiku privatnosti</a>."
           },
           "mobile_phone_number": "Broj mobilnog telefona"
         },
@@ -757,7 +757,7 @@
       },
       "payment": {
         "title": "Plaćanje",
-        "card_security_notice": "Sve transakcije su bezbedne i enkriptovane.",
+        "card_security_notice": "​",
         "billing_address_title": "Adresa za naplatu",
         "same_billing_address_label": "Ista kao adresa za isporuku",
         "different_billing_address_label": "Koristi drugačiju adresu za naplatu",
@@ -783,7 +783,9 @@
         "order_edit_banner_discount_title": "Popust",
         "order_edit_banner_line_discount_added": "Popust dodat",
         "order_edit_banner_line_discount_updated": "Popust izmenjen",
-        "order_edit_banner_line_discount_removed": "Popust uklonjen"
+        "order_edit_banner_line_discount_removed": "Popust uklonjen",
+        "card_security_vault_notice": "Potrebni su nam tvoji podaci za buduća plaćanja.",
+        "card_information_notice": "Podaci o kartici se nikad ne čuvaju."
       },
       "stock": {
         "item_label": {
@@ -796,7 +798,7 @@
         }
       },
       "field_errors": {
-        "address_city_blank": "Unesite opštinu",
+        "address_city_blank": "Upiši opštinu",
         "reduction_code_code_not_found": "Unesi tačan kod za popust ili poklon karticu",
         "reduction_code_discount_not_found": "Unesi tačan kod za popust",
         "sms_marketing_phone_invalid": "Unesi ispravan broj telefona",
@@ -842,7 +844,7 @@
       "wallets": {
         "errors": {
           "missing": {
-            "city": "Molimo vas unesite samo Opštinu (npr. Zemun)",
+            "city": "Upiši samo opštinu (npr. Zemun)",
             "address1": "Unesi adresu",
             "address2": "Unesi stan, sprat i sl.",
             "zip": "Unesi poštanski broj",
@@ -864,7 +866,7 @@
         }
       },
       "online_store_chat": {
-        "title": "Pišite nam"
+        "title": "Piši nam"
       },
       "post_purchase": {
         "components": {

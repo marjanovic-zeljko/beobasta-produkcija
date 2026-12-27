@@ -14,6 +14,10 @@
       {%- endfor -%}
     </div>
 
+    {%- if section.settings.predlozi_prikazi -%}
+      {%- render 'cart-predlozi', s: section.settings -%}
+    {%- endif -%}
+
     {%- liquid
       assign cross_sell_products_count = 0
 
@@ -228,6 +232,49 @@
       "label": "t:sections.cart_drawer.cross_sell_stack_products",
       "default": false,
       "visible_if": "{{ section.settings.cross_sell_products != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "Predlozi proizvoda u korpi (Beobašta)"
+    },
+    {
+      "type": "checkbox",
+      "id": "predlozi_prikazi",
+      "label": "Prikaži predloge i dopunu do besplatne dostave",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "predlozi_naslov",
+      "label": "Naslov predloga",
+      "info": "[proizvod] se menja imenom poslednjeg dodatog proizvoda",
+      "default": "Uz [proizvod] kupci najčešće uzmu"
+    },
+    {
+      "type": "textarea",
+      "id": "predlozi_parovi",
+      "label": "Parovi proizvoda",
+      "info": "Jedan red po proizvodu: handle: handle1, handle2, handle3. Ako proizvod nema red, nude se proizvodi iz iste kategorije.",
+      "default": "caj-cistac: crveni-cistac, hleb-cistac-sa-borovnicama, smrznuti-maticni-sok-od-celera\ncrveni-cistac: caj-cistac, zeleni-cistac, zuti-cistac\nzeleni-cistac: caj-cistac, crveni-cistac, zuti-cistac\nzuti-cistac: caj-cistac, crveni-cistac, zeleni-cistac\nhleb-cistac-sa-borovnicama: caj-cistac, hleb-cistac-sa-suvim-sljivama, crveni-cistac\nhleb-cistac-sa-suvim-sljivama: caj-cistac, hleb-cistac-sa-borovnicama, crveni-cistac\nsmrznuti-maticni-sok-od-celera: caj-cistac, zeleni-cistac, smrznuti-maticni-sok-od-spanaca\nsmrznute-borovnice: smrznute-maline, smrznute-kupine, smrznute-visnje\nsmrznute-maline: smrznute-borovnice, smrznute-kupine, smrznute-visnje\nsmrznute-kupine: smrznute-borovnice, smrznute-maline, smrznute-visnje\nsmrznute-visnje: smrznute-borovnice, smrznute-maline, smrznute-kupine\nsmrznute-jagode-novo: smrznute-borovnice, smrznute-maline, smrznute-kupine\najvar-blagi: pecena-slatka-belolucena-paprika, sarena-salata, ljuto-grozde, pindjur\najvar-ljuti: pecena-ljuta-belolucena-prpika, ljute-feferone, pindjur\najvar-sa-plavim-patlidzanom: ajvar-blagi, namaz-od-plavog-patlidzana, pindjur\npindjur: ajvar-blagi, ljutenica, pecena-slatka-belolucena-paprika\nljutenica: ajvar-ljuti, pindjur, pecena-ljuta-belolucena-prpika\npecena-slatka-belolucena-paprika: ajvar-blagi, sarena-salata, kornisoni\npecena-ljuta-belolucena-prpika: ajvar-ljuti, ljute-feferone, ljutenica\nsarena-salata: kornisoni, cvekla, kuvani-paradajz\nkornisoni: sarena-salata, cvekla, marinirana-sargarepa-sa-belim-lukom\ncvekla: kornisoni, sarena-salata, marinirana-sargarepa-sa-belim-lukom\nnamaz-od-crvene-paprike-sa-tartufima: namaz-od-crvene-paprike-sa-susenim-vrganjima, namaz-od-pecene-paprike-sa-susenim-sremusem, namaz-od-zelene-paprike-malidzano\nnamaz-od-crvene-paprike-sa-susenim-vrganjima: namaz-od-crvene-paprike-sa-tartufima, namaz-od-pecene-paprike-sa-susenim-sremusem, namaz-od-zelene-paprike-malidzano\nnamaz-od-pecene-paprike-sa-susenim-sremusem: namaz-od-crvene-paprike-sa-tartufima, namaz-od-crvene-paprike-sa-susenim-vrganjima, namaz-od-zelene-paprike-malidzano\nmaticni-sok-od-aronije: maticni-sok-od-domace-borovnice, maticni-sok-od-kupine, smrznuti-maticni-sok-od-spanaca\nmaticni-sok-od-domace-borovnice: maticni-sok-od-aronije, maticni-sok-od-kupine, maticni-sok-od-sumske-borovnice\nmaticni-sok-od-kupine: maticni-sok-od-aronije, maticni-sok-od-domace-borovnice, maticni-sok-od-maline\nsmrznuti-maticni-sok-od-spanaca: maticni-sok-od-aronije, smrznuti-maticni-sok-od-celera, maticni-sok-od-domace-borovnice\ndomaca-pita-sa-visnjama: domaca-pita-sa-borovnicama, domaca-pita-sa-malinama, domaca-gibanica\ndomaca-pita-sa-borovnicama: domaca-pita-sa-visnjama, domaca-pita-sa-malinama, domaca-gibanica\ndomaca-pita-sa-malinama: domaca-pita-sa-borovnicama, domaca-pita-sa-visnjama, domaca-gibanica\ndomaca-gibanica: domaca-pita-sa-ajvarom-i-spanacem, domaca-pita-sa-visnjama, domaca-pita-sa-borovnicama\ndomaca-pita-sa-ajvarom-i-spanacem: domaca-gibanica, domaca-pita-sa-visnjama, domaca-pita-sa-borovnicama"
+    },
+    {
+      "type": "text",
+      "id": "dopuna_tekst",
+      "label": "Tekst dopune do besplatne dostave",
+      "info": "[proizvod] i [cena] se menjaju automatski",
+      "default": "Dodaj [proizvod] za [cena] i dostava je BESPLATNA 🚚"
+    },
+    {
+      "type": "number",
+      "id": "dopuna_max",
+      "label": "Dopuna se prikazuje kad do praga fali najviše (RSD)",
+      "default": 1500
+    },
+    {
+      "type": "text",
+      "id": "predlozi_dugme",
+      "label": "Tekst dugmeta",
+      "default": "+ Dodaj"
     }
   ]
 }

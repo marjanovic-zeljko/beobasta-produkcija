@@ -1,0 +1,217 @@
+{%- comment -%}
+  Predlozi u korpi (Beobasta): "Uz X kupci najcesce uzmu" + dopuna do besplatne dostave.
+  Podesavanja su u sekciji Korpa (cart-drawer). Proizvodi dodati odavde dobijaju skriveno svojstvo _izvor.
+{%- endcomment -%}
+{%- liquid
+  assign last = nil
+  assign broj = 0
+  assign rezim = 'parovi'
+  assign izabrani = ','
+  assign odnos = 100
+  for li in cart.items
+    if li.final_price > 0
+      assign last = li
+      break
+    endif
+  endfor
+
+  if last
+    assign kategorije = ',zimnica,detoks,hladno-cedeni-sokovi,tradicionalni-proizvodi,gusti-sokovi-1,vocni-namazi,smrznuto-voce-i-povrce,smrznute-pite-i-hlebovi,sladoled,potazi,'
+    assign smrznuto = ',smrznuto-voce-i-povrce,smrznute-pite-i-hlebovi,sladoled,'
+
+    assign u_korpi = ','
+    assign korpa_smrznuto = false
+    for li in cart.items
+      assign u_korpi = u_korpi | append: li.product.handle | append: ','
+      if odnos == 100 and li.original_line_price > li.final_line_price and li.original_line_price > 0
+        assign odnos = li.final_line_price | times: 100 | divided_by: li.original_line_price
+      endif
+      for c in li.product.collections
+        assign ch = ',' | append: c.handle | append: ','
+        if smrznuto contains ch
+          assign korpa_smrznuto = true
+        endif
+      endfor
+    endfor
+
+    assign prag = settings.cart_free_shipping_threshold | times: 100
+    assign fali = prag | minus: cart.total_price
+    assign dopuna_max = s.dopuna_max | default: 1500 | times: 100
+
+    if prag > 0 and fali > 0 and fali <= dopuna_max
+      assign opsezi = '30000,80000,200000,100000000' | split: ','
+      for opseg in opsezi
+        assign gornja = fali | plus: opseg
+        for li in cart.items limit: 8
+          for c in li.product.collections
+            assign ch = ',' | append: c.handle | append: ','
+            unless kategorije contains ch
+              continue
+            endunless
+            for p in c.products limit: 50
+              if broj >= 3
+                break
+              endif
+              assign ph = ',' | append: p.handle | append: ','
+              if u_korpi contains ph or izabrani contains ph
+                continue
+              endif
+              if p.available == false or p.variants.size > 1
+                continue
+              endif
+              assign cena = p.price | times: odnos | divided_by: 100
+              if cena < fali or cena > gornja
+                continue
+              endif
+              if korpa_smrznuto == false
+                assign p_smrznut = false
+                for pc in p.collections
+                  assign pch = ',' | append: pc.handle | append: ','
+                  if smrznuto contains pch
+                    assign p_smrznut = true
+                  endif
+                endfor
+                if p_smrznut
+                  continue
+                endif
+              endif
+              assign izabrani = izabrani | append: p.handle | append: ','
+              assign broj = broj | plus: 1
+            endfor
+          endfor
+        endfor
+      endfor
+      if broj > 0
+        assign rezim = 'dopuna'
+      endif
+    endif
+
+    if rezim == 'parovi'
+      assign linije = s.predlozi_parovi | newline_to_br | split: '<br />'
+      assign kljuc = last.product.handle | append: ':'
+      for linija in linije
+        assign l = linija | strip
+        assign pocetak = l | slice: 0, kljuc.size
+        if pocetak == kljuc
+          assign lista = l | remove_first: kljuc | split: ','
+          for stavka in lista
+            if broj >= 3
+              break
+            endif
+            assign hs = stavka | strip
+            assign ph = ',' | append: hs | append: ','
+            if u_korpi contains ph or izabrani contains ph
+              continue
+            endif
+            assign p = all_products[hs]
+            if p.available and p.variants.size == 1
+              assign izabrani = izabrani | append: hs | append: ','
+              assign broj = broj | plus: 1
+            endif
+          endfor
+          break
+        endif
+      endfor
+      if broj == 0
+        for c in last.product.collections
+          assign ch = ',' | append: c.handle | append: ','
+          unless kategorije contains ch
+            continue
+          endunless
+          for p in c.products limit: 30
+            if broj >= 3
+              break
+            endif
+            assign ph = ',' | append: p.handle | append: ','
+            if u_korpi contains ph or izabrani contains ph
+              continue
+            endif
+            if p.available == false or p.variants.size > 1
+              continue
+            endif
+            assign izabrani = izabrani | append: p.handle | append: ','
+            assign broj = broj | plus: 1
+          endfor
+          break
+        endfor
+      endif
+    endif
+  endif
+  assign ruke = izabrani | remove_first: ',' | split: ','
+-%}
+{%- if last and broj > 0 -%}
+<style>
+  .bb-predlozi{margin-top:6px;padding-top:18px;border-top:1px solid rgba(0,0,0,.12)}
+  .bb-predlozi__naslov{margin:0 0 12px}
+  .bb-predlozi__lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .bb-predlozi__karta{background:#fff;border-radius:8px;padding:10px 8px 12px;text-align:center;display:flex;flex-direction:column}
+  .bb-predlozi__karta img{width:100%;height:92px;object-fit:contain}
+  .bb-predlozi__ime{font-size:13px;line-height:1.25;margin:6px 0 4px;min-height:33px;display:block}
+  .bb-predlozi__cena{font-size:12px;line-height:1.35;margin-bottom:9px}
+  .bb-cena-akcija{color:#d4252a}
+  .bb-cena-stara{opacity:.6;font-size:.9em}
+  .bb-predlozi__dugme{width:100%;background:#1c1c1c;color:#fff;border-radius:30px;font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;padding:8px 4px;cursor:pointer}
+  .bb-predlozi__karta product-form{margin-top:auto}
+  .bb-dopuna{margin-top:6px;padding:14px 14px 6px;border:2px solid #18c93a;border-radius:10px;background:#fff}
+  .bb-dopuna__tekst{font-size:15px;line-height:1.4;margin:0 0 6px}
+  .bb-dopuna__red{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #eee}
+  .bb-dopuna__red:first-of-type{border-top:0}
+  .bb-dopuna__red img{width:56px;height:56px;object-fit:cover;border-radius:6px;flex:none}
+  .bb-dopuna__ime{font-size:14px;line-height:1.25;display:block}
+  .bb-dopuna__red .bb-predlozi__cena{margin:3px 0 0}
+  .bb-dopuna__red product-form{margin-left:auto;flex:none}
+  .bb-dopuna__red .bb-predlozi__dugme{width:auto;padding:9px 16px}
+</style>
+{%- capture dugme -%}{{ s.predlozi_dugme | default: '+ Dodaj' | escape }}{%- endcapture -%}
+{%- if rezim == 'dopuna' -%}
+  {%- assign prvi = all_products[ruke[0]] -%}
+  {%- assign prva_cena = prvi.price | times: odnos | divided_by: 100 | money -%}
+  {%- capture prvi_ime -%}<b>{{ prvi.title | escape }}</b>{%- endcapture -%}
+  <div class="bb-dopuna" data-bb-predlozi="dopuna">
+    <p class="bb-dopuna__tekst">{{ s.dopuna_tekst | default: 'Dodaj [proizvod] za [cena] i dostava je BESPLATNA' | escape | replace: '[proizvod]', prvi_ime | replace: '[cena]', prva_cena | replace: 'BESPLATNA', '<b>BESPLATNA</b>' }}</p>
+    {%- for h in ruke -%}
+      {%- assign p = all_products[h] -%}
+      <div class="bb-dopuna__red">
+        {%- if p.featured_media -%}<a href="{{ p.url }}">{{ p.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: p.title }}</a>{%- endif -%}
+        <div>
+          <a href="{{ p.url }}" class="bb-dopuna__ime product-title {% if settings.product_card_text_font == 'heading' %}h6{% endif %}">{{ p.title }}</a>
+          <div class="bb-predlozi__cena">{%- if odnos < 100 -%}<span class="bb-cena-akcija">{{ p.price | times: odnos | divided_by: 100 | money }}</span> <s class="bb-cena-stara">{{ p.price | money }}</s>{%- else -%}{{ p.price | money }}{%- endif -%}</div>
+        </div>
+        <product-form>
+          {%- form 'product', p -%}
+            <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="{{ p.metafields.custom.minimalna_kolicina | default: 1 | times: 1 }}">
+            <input type="hidden" name="properties[_izvor]" value="dopuna-korpa">
+            <input type="hidden" name="on_success" value="force_open_drawer">
+            <button type="submit" class="bb-predlozi__dugme">{{ dugme }}</button>
+          {%- endform -%}
+        </product-form>
+      </div>
+    {%- endfor -%}
+  </div>
+{%- else -%}
+  {%- capture naslov_ime -%}{{ last.product.title | escape }}{%- endcapture -%}
+  <div class="bb-predlozi" data-bb-predlozi="parovi">
+    <p class="bb-predlozi__naslov h6">{{ s.predlozi_naslov | default: 'Uz [proizvod] kupci najčešće uzmu' | escape | replace: '[proizvod]', naslov_ime }}</p>
+    <div class="bb-predlozi__lista">
+      {%- for h in ruke -%}
+        {%- assign p = all_products[h] -%}
+        <div class="bb-predlozi__karta">
+          {%- if p.featured_media -%}<a href="{{ p.url }}">{{ p.featured_media | image_url: width: 300 | image_tag: loading: 'lazy', alt: p.title }}</a>{%- endif -%}
+          <a href="{{ p.url }}" class="bb-predlozi__ime product-title {% if settings.product_card_text_font == 'heading' %}h6{% endif %}">{{ p.title }}</a>
+          <div class="bb-predlozi__cena">{%- if odnos < 100 -%}<span class="bb-cena-akcija">{{ p.price | times: odnos | divided_by: 100 | money }}</span> <s class="bb-cena-stara">{{ p.price | money }}</s>{%- else -%}{{ p.price | money }}{%- endif -%}</div>
+          <product-form>
+            {%- form 'product', p -%}
+              <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+              <input type="hidden" name="quantity" value="{{ p.metafields.custom.minimalna_kolicina | default: 1 | times: 1 }}">
+              <input type="hidden" name="properties[_izvor]" value="predlog-korpa">
+              <input type="hidden" name="on_success" value="force_open_drawer">
+              <button type="submit" class="bb-predlozi__dugme">{{ dugme }}</button>
+            {%- endform -%}
+          </product-form>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+{%- endif -%}

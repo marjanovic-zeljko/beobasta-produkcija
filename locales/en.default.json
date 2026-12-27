@@ -544,7 +544,10 @@
             "quantity_increment_not_met": "Količina nekih proizvoda ne ispunjava uslove porudžbine."
           },
           "discount": {
-            "allocations_mismatch": "Kod za popust se promenio. Proveri korpu i pokušaj ponovo."
+            "allocations_mismatch": "Kod za popust se promenio. Proveri korpu i pokušaj ponovo.",
+            "mixed_destination_countries": "Popusti nisu dostupni jer se dostava šalje u više država.",
+            "additional_requested_discount_code_discarded": "{{code}} važi, ali ne može da se primeni. Proveri uslove popusta.",
+            "additional_requested_discount_discarded": "Popust važi, ali ne može da se primeni. Proveri uslove popusta."
           }
         },
         "forwarding_indicator": {
@@ -590,7 +593,8 @@
         "order_updates_submit_subscription": "Potvrdi",
         "fulfillment": {
           "product_image_label": "Slika proizvoda"
-        }
+        },
+        "customer_validation_error_phone": "Upiši ispravan broj telefona ili broj porudžbine."
       },
       "order_summary": {
         "free_total_label": "📦",
@@ -652,7 +656,27 @@
         "shipping_information_does_not_meet_discount_requirements_notice": "Kupon kod <strong style=\"text-transform:uppercase\">{{ code }}</strong> ne važi za tvoju adresu za dostavu",
         "customer_already_used_once_per_customer_discount_notice": "Kupon kod <strong style=\"text-transform:uppercase\">{{ code }}</strong> je već iskorišćen",
         "discount_code_aria_text": "Kupon kod",
-        "maximum_discount_code_limit_reached": "Dostignut je najveći broj kupon kodova. Ukloni postojeći kod da bi koristio <strong style=\"text-transform:uppercase\">{{ code }}</strong>."
+        "maximum_discount_code_limit_reached": "Dostignut je najveći broj kupon kodova. Ukloni postojeći kod da bi koristio <strong style=\"text-transform:uppercase\">{{ code }}</strong>.",
+        "discount_title": "Popust",
+        "item_discounts_label": "Popusti na proizvode",
+        "discount_title_with_position": "Popust %{position}",
+        "discount_title_stacking": {
+          "one": "Popust",
+          "other": "Popusti"
+        },
+        "discount_order_stacking": {
+          "one": "Popust na porudžbinu",
+          "other": "Popusti na porudžbinu"
+        },
+        "discount_not_found": "Nema važećeg popusta za upisani kod",
+        "remove_discount_label": "Ukloni popust",
+        "discount_has_been_applied": "Popust je primenjen",
+        "discount_has_been_removed": "Popust je uklonjen",
+        "automatic_discount_tooltip": "Automatski popusti ne mogu da se uklone",
+        "discount_already_applied": "Na ovu porudžbinu je već primenjen popust. Ne možeš dodati još jedan.",
+        "shipping_discount_title": "Popust na dostavu",
+        "discount_savings_notice": "Uz popust od %{discount_amount}",
+        "custom_discount": "Popust"
       },
       "shipping": {
         "free_rate_label": "📦",
@@ -699,7 +723,13 @@
         "optional_postal_code_label": "Poštanski broj (opciono)",
         "email_or_phone_placeholder": "E-mail ili broj mobilnog telefona",
         "phone_country_code_label": "Pozivni broj zemlje",
-        "field_tooltip_accessibility_label": "Više informacija o tome za šta koristimo tvoje kontakt podatke"
+        "field_tooltip_accessibility_label": "Više informacija o tome za šta koristimo tvoje kontakt podatke",
+        "mobile_phone_label": "Mobilni telefon",
+        "optional_mobile_phone_label": "Mobilni telefon (opciono)",
+        "mobile_phone_celular_label": "Mobilni telefon",
+        "optional_mobile_phone_celular_label": "Mobilni telefon (opciono)",
+        "phone_placeholder": "Telefon",
+        "phone_rollup_accessibility_label": "Opcije za telefon"
       },
       "marketing": {
         "accept_marketing_checkbox_label": "Primaj novosti i ponude na email.",
@@ -749,7 +779,11 @@
         "discount_codes_removed_or_modified_summary": {
           "one": "{{ count }} kupon kod je uklonjen ili izmenjen",
           "other": "Uklonjeno ili izmenjeno kupon kodova: {{ count }}"
-        }
+        },
+        "order_edit_banner_discount_title": "Popust",
+        "order_edit_banner_line_discount_added": "Popust dodat",
+        "order_edit_banner_line_discount_updated": "Popust izmenjen",
+        "order_edit_banner_line_discount_removed": "Popust uklonjen"
       },
       "stock": {
         "item_label": {
@@ -820,11 +854,13 @@
             "postal_code": "Unesi ispravan poštanski broj",
             "billing_zip": "Unesi ispravan poštanski broj za adresu za naplatu",
             "phone": "Unesi ispravan broj telefona",
-            "billing_phone": "Unesi ispravan broj telefona za adresu za naplatu"
+            "billing_phone": "Unesi ispravan broj telefona za adresu za naplatu",
+            "reduction_code": "Upiši ispravan kupon kod"
           },
           "formatting": {
             "postal_code_contains_emoji": "Obriši emotikone iz poštanskog broja"
-          }
+          },
+          "discount_code": "Ovaj kupon kod ne može da se primeni. Proveri kod i pokušaj ponovo."
         }
       },
       "online_store_chat": {
@@ -877,6 +913,12 @@
       },
       "discount_errors": {
         "generic_error": "Porudžbina nije obrađena jer kupon kod više ne važi. Proveri ukupan iznos i pokušaj ponovo."
+      },
+      "ucp": {
+        "totals": {
+          "items_discount": "Popusti na proizvode",
+          "discount": "Popusti na porudžbinu"
+        }
       }
     },
     "addresses": {

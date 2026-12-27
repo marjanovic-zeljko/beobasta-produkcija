@@ -803,7 +803,10 @@
       "error_page": {
         "terminal": {
           "title": "Došlo je do greške pri poručivanju",
-          "message": "Osveži stranicu ili pokušaj ponovo za nekoliko minuta"
+          "message": "Osveži stranicu ili pokušaj ponovo za nekoliko minuta",
+          "action": {
+            "cta": "Osveži stranicu"
+          }
         }
       },
       "payment_errors": {

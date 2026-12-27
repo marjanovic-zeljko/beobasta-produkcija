@@ -146,6 +146,53 @@
       endif
     endif
   endif
+  assign naslov_proizvod = last.product.title
+  assign dopuna_neutral = false
+  assign zamrznuto = ''
+  for li in cart.items
+    if li.properties._predlozi != blank
+      assign zamrznuto = li.properties._predlozi
+      break
+    endif
+  endfor
+  if last and vec_dodato and zamrznuto != blank
+    assign delovi = zamrznuto | split: '~'
+    assign rezim = delovi[0]
+    assign naslov_proizvod = delovi[1]
+    assign z_lista = delovi[2] | split: ','
+    assign u_korpi = ','
+    for li in cart.items
+      assign u_korpi = u_korpi | append: li.product.handle | append: ','
+      if odnos == 100 and li.original_line_price > li.final_line_price and li.original_line_price > 0
+        assign odnos = li.final_line_price | times: 100 | divided_by: li.original_line_price
+      endif
+    endfor
+    for stavka in z_lista
+      assign hs = stavka | strip
+      assign ph = ',' | append: hs | append: ','
+      if u_korpi contains ph or izabrani contains ph
+        continue
+      endif
+      assign p = all_products[hs]
+      if p.available
+        assign izabrani = izabrani | append: hs | append: ','
+        assign broj = broj | plus: 1
+      endif
+    endfor
+    if rezim == 'dopuna' and broj > 0
+      assign z_prvi = izabrani | remove_first: ',' | split: ','
+      assign zp = all_products[z_prvi[0]]
+      assign zp_cena = zp.price | times: odnos | divided_by: 100
+      if zp.compare_at_price > zp.price
+        assign zp_cena = zp.price
+      endif
+      assign prag2 = settings.cart_free_shipping_threshold | times: 100
+      assign fali2 = prag2 | minus: cart.total_price
+      if fali2 <= 0 or zp_cena < fali2
+        assign dopuna_neutral = true
+      endif
+    endif
+  endif
   assign ruke = izabrani | remove_first: ',' | split: ','
 -%}
 {%- if last and broj > 0 -%}
@@ -171,13 +218,14 @@
   .bb-dopuna__red product-form{margin-left:auto;flex:none}
   .bb-dopuna__red .bb-predlozi__dugme{width:auto;padding:9px 16px}
 </style>
+{%- capture zamrzni -%}{{ rezim }}~{{ naslov_proizvod | escape }}~{{ ruke | join: ',' }}{%- endcapture -%}
 {%- capture dugme -%}{{ s.predlozi_dugme | default: '+ Dodaj' | escape }}{%- endcapture -%}
 {%- if rezim == 'dopuna' -%}
   {%- assign prvi = all_products[ruke[0]] -%}
   {%- if prvi.compare_at_price > prvi.price -%}{%- assign prva_cena = prvi.price | money -%}{%- else -%}{%- assign prva_cena = prvi.price | times: odnos | divided_by: 100 | money -%}{%- endif -%}
   {%- capture prvi_ime -%}<b>{{ prvi.title | escape }}</b>{%- endcapture -%}
   <div class="bb-dopuna" data-bb-predlozi="dopuna">
-    <p class="bb-dopuna__tekst">{{ s.dopuna_tekst | default: 'Dodaj [proizvod] za [cena] i dostava je BESPLATNA' | escape | replace: '[proizvod]', prvi_ime | replace: '[cena]', prva_cena | replace: 'BESPLATNA', '<b>BESPLATNA</b>' }}</p>
+    {%- if dopuna_neutral -%}<p class="bb-dopuna__tekst">Uz tvoju korpu kupci najčešće uzmu</p>{%- else -%}<p class="bb-dopuna__tekst">{{ s.dopuna_tekst | default: 'Dodaj [proizvod] za [cena] i dostava je BESPLATNA' | escape | replace: '[proizvod]', prvi_ime | replace: '[cena]', prva_cena | replace: 'BESPLATNA', '<b>BESPLATNA</b>' }}</p>{%- endif -%}
     {%- for h in ruke -%}
       {%- assign p = all_products[h] -%}
       <div class="bb-dopuna__red">
@@ -191,6 +239,7 @@
             <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
             <input type="hidden" name="quantity" value="{{ p.metafields.custom.minimalna_kolicina | default: 1 | times: 1 }}">
             <input type="hidden" name="properties[_izvor]" value="dopuna-korpa">
+            <input type="hidden" name="properties[_predlozi]" value="{{ zamrzni }}">
             <input type="hidden" name="on_success" value="force_open_drawer">
             <button type="submit" class="bb-predlozi__dugme">{{ dugme }}</button>
           {%- endform -%}
@@ -199,7 +248,7 @@
     {%- endfor -%}
   </div>
 {%- else -%}
-  {%- capture naslov_ime -%}{{ last.product.title | escape }}{%- endcapture -%}
+  {%- capture naslov_ime -%}{{ naslov_proizvod | escape }}{%- endcapture -%}
   <div class="bb-predlozi" data-bb-predlozi="parovi">
     <p class="bb-predlozi__naslov h6">{{ s.predlozi_naslov | default: 'Uz [proizvod] kupci najčešće uzmu' | escape | replace: '[proizvod]', naslov_ime }}</p>
     <div class="bb-predlozi__lista">
@@ -214,6 +263,7 @@
               <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
               <input type="hidden" name="quantity" value="{{ p.metafields.custom.minimalna_kolicina | default: 1 | times: 1 }}">
               <input type="hidden" name="properties[_izvor]" value="predlog-korpa">
+              <input type="hidden" name="properties[_predlozi]" value="{{ zamrzni }}">
               <input type="hidden" name="on_success" value="force_open_drawer">
               <button type="submit" class="bb-predlozi__dugme">{{ dugme }}</button>
             {%- endform -%}

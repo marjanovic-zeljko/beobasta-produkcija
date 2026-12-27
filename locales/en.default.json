@@ -535,7 +535,8 @@
         "choose_shipping_method": "Izaberi način dostave",
         "errors": {
           "buyer_identity": {
-            "phone_number_does_not_match_expected_pattern": "Uneti broj telefona nije u ispravnom formatu."
+            "phone_number_does_not_match_expected_pattern": "Uneti broj telefona nije u ispravnom formatu.",
+            "buyer_identity_presentment_currency_does_not_match": "Došlo je do greške pri obradi porudžbine. Pokušaj ponovo za nekoliko minuta."
           }
         },
         "forwarding_indicator": {
@@ -706,7 +707,8 @@
         "markets_pro_disclaimer_express_privacy_policy": "Politika privatnosti",
         "shipping_rate_updated": "Dostupni načini dostave su ažurirani. Potvrdi izbor pre nego što završiš porudžbinu.",
         "billing_address_invalid_phone": "Ispravi broj telefona u adresi za naplatu za {{label}} {{last_digits}} da bi nastavio.",
-        "billing_address_invalid_phone_no_card": "Ispravi broj telefona u adresi za naplatu da bi nastavio."
+        "billing_address_invalid_phone_no_card": "Ispravi broj telefona u adresi za naplatu da bi nastavio.",
+        "technical_error": "Plaćanje trenutno ne može da se obradi zbog tehničkog problema. Pokušaj ponovo za nekoliko minuta."
       },
       "stock": {
         "item_label": {
@@ -800,8 +802,20 @@
       },
       "error_page": {
         "terminal": {
-          "title": "Došlo je do greške pri poručivanju"
+          "title": "Došlo je do greške pri poručivanju",
+          "message": "Osveži stranicu ili pokušaj ponovo za nekoliko minuta"
         }
+      },
+      "payment_errors": {
+        "credit_card_processing": "Plaćanje ne može da se obradi iz tehničkih razloga. Pokušaj ponovo za nekoliko minuta ili izaberi drugi način plaćanja."
+      },
+      "throttle": {
+        "too_many_attempts": {
+          "description": "Pokušaj ponovo za nekoliko minuta"
+        }
+      },
+      "artifact_errors": {
+        "artifact_dissatisfaction_without_violation": "Došlo je do greške pri obradi porudžbine. Pokušaj ponovo za nekoliko minuta."
       }
     },
     "addresses": {

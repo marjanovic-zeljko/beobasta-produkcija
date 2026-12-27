@@ -192,7 +192,7 @@
         "horizontal_spacing_factor": 1,
         "vertical_spacing_factor": 1,
         "subheading": "",
-        "title": "Probajte i",
+        "title": "Probaj i",
         "content": ""
       }
     },
@@ -216,7 +216,7 @@
             "icon_width": 32,
             "mobile_icon_width": 28,
             "title": "500 ml dnevno",
-            "content": "<p>Podelite na 2–3 šolje tokom dana, kad vama odgovara.</p>"
+            "content": "<p>Podeli na 2–3 šolje tokom dana, kad tebi odgovara.</p>"
           }
         },
         "i3": {
@@ -226,7 +226,7 @@
             "icon_width": 32,
             "mobile_icon_width": 28,
             "title": "Plan od 21 dan",
-            "content": "<p>21 dan ispijanja, 7 dana pauze, pa ponovo ako želite.</p>"
+            "content": "<p>21 dan ispijanja, 7 dana pauze, pa ponovo ako želiš.</p>"
           }
         },
         "i4": {
@@ -272,7 +272,7 @@
         "r": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Brz tempo, neredovni obroci i previše sedenja često nas ostave sa osećajem težine. Čaj Čistač je jednostavan način da u dan ubacite malu, prirodnu naviku.</p><p>Jedna kesa, vrela voda i deset minuta. Ujutru u termos, pa uz vas kroz dan.</p>"
+            "content": "<p>Brz tempo, neredovni obroci i previše sedenja često nas ostave sa osećajem težine. Čaj Čistač je jednostavan način da u dan ubaciš malu, prirodnu naviku.</p><p>Jedna kesa, vrela voda i deset minuta. Ujutru u termos, pa uz tebe kroz dan.</p>"
           }
         },
         "b": {
@@ -306,9 +306,9 @@
         "k1": {
           "type": "image_with_text",
           "settings": {
-            "title": "1. Promešajte",
+            "title": "1. Promešaj",
             "heading_tag": "h3",
-            "content": "<p>Promešajte biljnu masu u kesi.</p>"
+            "content": "<p>Promešaj biljnu masu u kesi.</p>"
           }
         },
         "k2": {
@@ -316,15 +316,15 @@
           "settings": {
             "title": "2. Prelijte",
             "heading_tag": "h3",
-            "content": "<p>Supenu kašiku čaja stavite u 500 ml ključale vode.</p>"
+            "content": "<p>Supenu kašiku čaja stavi u 500 ml ključale vode.</p>"
           }
         },
         "k3": {
           "type": "image_with_text",
           "settings": {
-            "title": "3. Sačekajte",
+            "title": "3. Sačekaj",
             "heading_tag": "h3",
-            "content": "<p>Ostavite da odstoji 10 minuta, pa procedite.</p>"
+            "content": "<p>Ostavi da odstoji 10 minuta, pa procedi.</p>"
           }
         },
         "k4": {
@@ -332,7 +332,7 @@
           "settings": {
             "title": "4. Pijte tokom dana",
             "heading_tag": "h3",
-            "content": "<p>Podelite na 2–3 ispijanja u toku dana.</p>"
+            "content": "<p>Podeli na 2–3 ispijanja u toku dana.</p>"
           }
         }
       },
@@ -371,7 +371,7 @@
           "settings": {
             "title": "7 dana pauze",
             "heading_tag": "h3",
-            "content": "<p>Telu dajte nedelju dana odmora od čaja.</p>"
+            "content": "<p>Telu daj nedelju dana odmora od čaja.</p>"
           }
         },
         "p3": {
@@ -379,7 +379,7 @@
           "settings": {
             "title": "21 dan ponovo",
             "heading_tag": "h3",
-            "content": "<p>Po želji ponovite ciklus od 21 dan.</p>"
+            "content": "<p>Po želji ponovi ciklus od 21 dan.</p>"
           }
         }
       },
@@ -456,7 +456,7 @@
           "type": "question",
           "settings": {
             "question": "Koliko dugo se pije?",
-            "answer": "<p>21 dan, zatim pauza od 7 dana. Nakon pauze ciklus od 21 dan možete ponoviti.</p>"
+            "answer": "<p>21 dan, zatim pauza od 7 dana. Nakon pauze ciklus od 21 dan možeš ponoviti.</p>"
           }
         },
         "q3": {
@@ -477,7 +477,7 @@
           "type": "question",
           "settings": {
             "question": "Šta ako imam problema sa varenjem ili žučnom kesom?",
-            "answer": "<p>Obavezno se posavetujte sa lekarom pre upotrebe. Preporuka je i da se dnevna doza smanji i podeli na više ispijanja tokom dana.</p>"
+            "answer": "<p>Obavezno se posavetuj sa lekarom pre upotrebe. Preporuka je i da se dnevna doza smanji i podeli na više ispijanja tokom dana.</p>"
           }
         },
         "q6": {
@@ -511,7 +511,7 @@
         "h": {
           "type": "heading",
           "settings": {
-            "text": "Započnite svoj ritual <em>danas</em>",
+            "text": "Započni svoj ritual <em>danas</em>",
             "heading_tag": "h2"
           }
         },
@@ -530,7 +530,7 @@
         "n": {
           "type": "richtext",
           "settings": {
-            "content": "<p><em>Čaj Čistač je biljni čaj i nije lek. Ne zamenjuje raznovrsnu ishranu i zdrav način života. Ako imate zdravstvenih tegoba, trudni ste ili dojite, pre upotrebe se posavetujte sa lekarom.</em></p>"
+            "content": "<p><em>Čaj Čistač je biljni čaj i nije lek. Ne zamenjuje raznovrsnu ishranu i zdrav način života. Ako imaš zdravstvenih tegoba, trudna si ili dojiš, pre upotrebe se posavetuj sa lekarom.</em></p>"
           }
         }
       },

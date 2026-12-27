@@ -452,7 +452,7 @@
             "icon_width": 36,
             "mobile_icon_width": 44,
             "title": "<strong>ZAMENA / POVRAT NOVCA</strong>",
-            "content": "<p>Ukoliko niste zadovoljni proizvodom iz bilo kog razloga, možete izvršiti zamenu ili povrat novca u roku od 7 dana.</p>"
+            "content": "<p>Ako nisi zadovoljan/na proizvodom iz bilo kog razloga, možeš izvršiti zamenu ili povrat novca u roku od 7 dana.</p>"
           }
         },
         "item_WhjtPh": {
@@ -472,7 +472,7 @@
             "icon_width": 36,
             "mobile_icon_width": 44,
             "title": "<strong>00-24H PODRŠKA</strong>",
-            "content": "<p>Kontaktirajte nas u bilo koje doba dana i noći i odgovor ćete dobiti u najkraćem mogućem roku. Više informacija <a href=\"/pages/kako-kupiti-1\" title=\"Kako kupiti?\"><strong>ovde.</strong></a></p>"
+            "content": "<p>Kontaktiraj nas u bilo koje doba dana i noći i odgovor ćeš dobiti u najkraćem mogućem roku. Više informacija <a href=\"/pages/kako-kupiti-1\" title=\"Kako kupiti?\"><strong>ovde.</strong></a></p>"
           }
         },
         "item_Pmaddn": {
@@ -482,7 +482,7 @@
             "icon_width": 36,
             "mobile_icon_width": 44,
             "title": "<strong>KUPI VIŠE, PLATI MANJE!</strong>",
-            "content": "<p>Odabirom gotovih paketa ili kreiranjem sopstvenog paketa kod pojedinih proizvoda, ostvarujete popuste na kupovinu.</p>"
+            "content": "<p>Odabirom gotovih paketa ili kreiranjem sopstvenog paketa kod pojedinih proizvoda, ostvaruješ popuste na kupovinu.</p>"
           }
         }
       },
@@ -741,7 +741,7 @@
           "settings": {
             "title": "filozofija",
             "heading_tag": "h3",
-            "content": "<p>Verujemo u jednostavnu, čistu i domaću hranu. Svaki proizvod nastaje od pravih sastojaka, bez suvišnih dodataka. Fokus nam je na ukusu, poreklu i kvalitetu koji možete da osetite.</p>",
+            "content": "<p>Verujemo u jednostavnu, čistu i domaću hranu. Svaki proizvod nastaje od pravih sastojaka, bez suvišnih dodataka. Fokus nam je na ukusu, poreklu i kvalitetu koji možeš da osetiš.</p>",
             "link_url": "",
             "link_text": ""
           }
@@ -761,7 +761,7 @@
           "settings": {
             "title": "način pripreme",
             "heading_tag": "h4",
-            "content": "<p>Proizvode pravimo u serijama, hladnim ceđenjem, sporim kuvanjem ili brzim zamrzavanjem. Svaka metoda čuva nutritivne vrednosti i prirodan ukus, tako da dobijete ono pravo.</p>",
+            "content": "<p>Proizvode pravimo u serijama, hladnim ceđenjem, sporim kuvanjem ili brzim zamrzavanjem. Svaka metoda čuva nutritivne vrednosti i prirodan ukus, tako da dobiješ ono pravo.</p>",
             "link_url": "",
             "link_text": ""
           }

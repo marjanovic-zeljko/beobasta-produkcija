@@ -16,21 +16,21 @@
           "type": "question",
           "settings": {
             "question": "<strong>Kako mogu da naručim proizvode putem vašeg sajta?</strong>",
-            "answer": "<p>Kupovina na Beobašta veb prodavnici je jednostavna. Izaberite proizvode ili pakete i dodajte ih u korpu. To možete ponavljati sve dok ne odaberete sve što želite.</p><p>Kada završite, otvorite korpu na vrhu stranice. Tu možete promeniti količine ili ukloniti proizvode. Ako imate napomenu za adresu ili dostavu, kliknite na polje za napomenu na dnu korpe.</p><p>Nakon toga kliknite na Nastavi sa porudžbinom, unesite podatke i potvrdite kupovinu. Na mejl ćete dobiti potvrdu o prijemu porudžbine.</p>"
+            "answer": "<p>Kupovina na Beobašta veb prodavnici je jednostavna. Izaberi proizvode ili pakete i dodaj ih u korpu. To možeš ponavljati sve dok ne odabereš sve što želiš.</p><p>Kada završiš, otvori korpu na vrhu stranice. Tu možeš promeniti količine ili ukloniti proizvode. Ako imaš napomenu za adresu ili dostavu, klikni na polje za napomenu na dnu korpe.</p><p>Nakon toga klikni na Nastavi sa porudžbinom, upiši podatke i potvrdi kupovinu. Na mejl ćeš dobiti potvrdu o prijemu porudžbine.</p>"
           }
         },
         "question-2": {
           "type": "question",
           "settings": {
             "question": "<strong>Koje metode plaćanja su dostupne?</strong>",
-            "answer": "<p>Plaćanje se trenutno vrši isključivo pouzećem, što znači da iznos porudžbine plaćate kuriru kada vam paket stigne. </p><p>Ukoliko vam više odgovara uplata unapred na račun, i to je moguće. Nakon što napravite porudžbinu, možete nas kontaktirati mejlom na <strong>kontakt@beobasta.rs</strong> ili putem društvenih mreža i poslaćemo vam sve potrebne podatke za uplatu.</p><p>Napomena: Plaćanje karticom prilikom dostave trenutno nije dostupno. Online plaćanje karticama je u pripremi, pa je za sada najjednostavniji način plaćanja gotovina prilikom preuzimanja.</p>"
+            "answer": "<p>Plaćanje se trenutno vrši isključivo pouzećem, što znači da iznos porudžbine plaćaš kuriru kada ti paket stigne. </p><p>Ako ti više odgovara uplata unapred na račun, i to je moguće. Nakon što napraviš porudžbinu, možeš nas kontaktirati mejlom na <strong>kontakt@beobasta.rs</strong> ili putem društvenih mreža i poslaćemo ti sve potrebne podatke za uplatu.</p><p>Napomena: Plaćanje karticom prilikom dostave trenutno nije dostupno. Online plaćanje karticama je u pripremi, pa je za sada najjednostavniji način plaćanja gotovina prilikom preuzimanja.</p>"
           }
         },
         "question-3": {
           "type": "question",
           "settings": {
             "question": "<strong>U koje gradove vršite dostavu?</strong>",
-            "answer": "<p>Dostavu vršimo na teritoriji cele Srbije, a način dostave zavisi od lokacije i vrste proizvoda. Postoje dva tipa dostave:</p><p><strong>1. Lična dostava (našim vozilima)</strong></p><p>Našom dostavom pokrivamo sledeće gradove i u njima isporučujemo i smrznute i nesmrznute proizvode.</p><p>Beograd</p><p>(Čukarica, Novi Beograd, Rakovica, Palilula, Savski venac, Stari grad, Surčin, Voždovac, Vračar, Zemun, Zvezdara)</p><p>Novi Sad</p><p>(Sremska Kamenica, Petrovaradin, Futog)</p><p>Ostala mesta:</p><ul><li>Stari Banovci</li><li>Novi Banovci</li><li>Stara Pazova</li><li>Nova Pazova</li><li>Inđija</li><li>Pančevo</li><li>Mladenovac</li></ul><p>Koji proizvodi idu ličnom dostavom?</p><p>Svi smrznuti proizvodi (smrznuto voće i povrće, domaće smrznute pite, sladoledi, smrznuti matični sokovi, hleb Čistač, sezonsko sveže voće i povrće)</p><p>Svi nesmrznuti proizvodi (sokovi, džemovi, sirupi, zimnica, paketi proizvoda itd.)</p><p>Drugim rečima: ako ste u ovim gradovima, sve proizvode dobijate našom direktnom dostavom.</p><p><strong>2. Kurirska dostava (Bex)</strong></p><p>Kurirskom službom šaljemo sve nesmrznute proizvode na bilo koju adresu u Srbiji koja nije obuhvaćena našom ličnom dostavom.</p><p><strong>Važno:</strong></p><p>Smrznute proizvode ne šaljemo kurirskom službom, već su dostupni samo u gradovima iz gornje liste.</p>"
+            "answer": "<p>Dostavu vršimo na teritoriji cele Srbije, a način dostave zavisi od lokacije i vrste proizvoda. Postoje dva tipa dostave:</p><p><strong>1. Lična dostava (našim vozilima)</strong></p><p>Našom dostavom pokrivamo sledeće gradove i u njima isporučujemo i smrznute i nesmrznute proizvode.</p><p>Beograd</p><p>(Čukarica, Novi Beograd, Rakovica, Palilula, Savski venac, Stari grad, Surčin, Voždovac, Vračar, Zemun, Zvezdara)</p><p>Novi Sad</p><p>(Sremska Kamenica, Petrovaradin, Futog)</p><p>Ostala mesta:</p><ul><li>Stari Banovci</li><li>Novi Banovci</li><li>Stara Pazova</li><li>Nova Pazova</li><li>Inđija</li><li>Pančevo</li><li>Mladenovac</li></ul><p>Koji proizvodi idu ličnom dostavom?</p><p>Svi smrznuti proizvodi (smrznuto voće i povrće, domaće smrznute pite, sladoledi, smrznuti matični sokovi, hleb Čistač, sezonsko sveže voće i povrće)</p><p>Svi nesmrznuti proizvodi (sokovi, džemovi, sirupi, zimnica, paketi proizvoda itd.)</p><p>Drugim rečima: ako si u ovim gradovima, sve proizvode dobijate našom direktnom dostavom.</p><p><strong>2. Kurirska dostava (Bex)</strong></p><p>Kurirskom službom šaljemo sve nesmrznute proizvode na bilo koju adresu u Srbiji koja nije obuhvaćena našom ličnom dostavom.</p><p><strong>Važno:</strong></p><p>Smrznute proizvode ne šaljemo kurirskom službom, već su dostupni samo u gradovima iz gornje liste.</p>"
           }
         },
         "question_RNrFLb": {
@@ -44,14 +44,14 @@
           "type": "question",
           "settings": {
             "question": "<strong>Da li dostavljate i vikendom?</strong>",
-            "answer": "<p>Da, dostavljamo i subotom i nedeljom. Naša dostavna služba radi svih sedam dana u nedelji, pa isporuka može stići i tokom vikenda, u zavisnosti od rute dostave.</p><p>Ako želite da porudžbinu primite baš vikendom ili samo radnim danima, to možete napisati u polju za napomenu prilikom naručivanja. Trudićemo se da ispoštujemo vašu želju.</p>"
+            "answer": "<p>Da, dostavljamo i subotom i nedeljom. Naša dostavna služba radi svih sedam dana u nedelji, pa isporuka može stići i tokom vikenda, u zavisnosti od rute dostave.</p><p>Ako želiš da porudžbinu primiš baš vikendom ili samo radnim danima, to možeš napisati u polju za napomenu prilikom naručivanja. Trudićemo se da ispoštujemo tvoju želju.</p>"
           }
         },
         "question_4HxibF": {
           "type": "question",
           "settings": {
             "question": "<strong>Kako ću znati kada će moja porudžbina stići?</strong>",
-            "answer": "<p>O statusu porudžbine obaveštavamo vas blagovremeno. </p><p>Dan pre isporuke dobićete SMS sa informacijom o terminu dostave i mogućnošću da termin potvrdite ili odložite ako vam ne odgovara. Nakon vaše potvrde planiramo rutu kako bismo bili sigurni da ste kod kuće kada pošiljka stiže.</p><p>Ako ne odgovorite na SMS, naš tim će vas kontaktirati telefonom.</p><p>Odmah nakon naručivanja dobijate i email potvrdu sa detaljima i brojem porudžbine. Taj broj možete koristiti ako želite da proverite status kod korisničke podrške.</p>"
+            "answer": "<p>O statusu porudžbine obaveštavamo te blagovremeno. </p><p>Dan pre isporuke dobićeš SMS sa informacijom o terminu dostave i mogućnošću da termin potvrdiš ili odložiš ako ti ne odgovara. Nakon tvoje potvrde planiramo rutu kako bismo bili sigurni da si kod kuće kada pošiljka stiže.</p><p>Ako ne odgovoriš na SMS, naš tim će te kontaktirati telefonom.</p><p>Odmah nakon naručivanja dobijaš i email potvrdu sa detaljima i brojem porudžbine. Taj broj možeš koristiti ako želiš da proveriš status kod korisničke podrške.</p>"
           }
         },
         "question_rd6pbe": {
@@ -72,42 +72,42 @@
           "type": "question",
           "settings": {
             "question": "<strong>Šta da radim ako naiđem na poteškoće prilikom poručivanja?</strong>",
-            "answer": "<p>Ako naiđete na bilo kakav problem tokom poručivanja (adresa, korpa, kupon, tehnička greška), možete nam se javiti na mejl <strong>kontakt@beobasta.rs</strong> ili putem poruke na Facebooku ili Instagramu. Odgovaramo brzo i pomoći ćemo vam da dovršite narudžbinu.</p>"
+            "answer": "<p>Ako naiđeš na bilo kakav problem tokom poručivanja (adresa, korpa, kupon, tehnička greška), možeš nam se javiti na mejl <strong>kontakt@beobasta.rs</strong> ili putem poruke na Facebooku ili Instagramu. Odgovaramo brzo i pomoći ćemo ti da dovršiš narudžbinu.</p>"
           }
         },
         "question_RDTjtb": {
           "type": "question",
           "settings": {
             "question": "<strong>Imate li fizičku prodavnicu ili je kupovina moguća samo online?</strong>",
-            "answer": "<p>Beobašta trenutno nema svoju maloprodajnu radnju. Naše proizvode možete pronaći u odabranim prodavnicama zdrave hrane u Beogradu i drugim gradovima širom Srbije.</p><p>Pun spisak prodajnih mesta dostupan je ovde:<br/><a href=\"https://shop.beobasta.rs/gde-kupiti/\"><span style=\"text-decoration:underline\"><strong>https://shop.beobasta.rs/gde-kupiti/</strong></span></a></p><p>Naravno, ceo asortiman uvek možete poručiti online putem našeg sajta.</p>"
+            "answer": "<p>Beobašta trenutno nema svoju maloprodajnu radnju. Naše proizvode možeš pronaći u odabranim prodavnicama zdrave hrane u Beogradu i drugim gradovima širom Srbije.</p><p>Pun spisak prodajnih mesta dostupan je ovde:<br/><a href=\"https://shop.beobasta.rs/gde-kupiti/\"><span style=\"text-decoration:underline\"><strong>https://shop.beobasta.rs/gde-kupiti/</strong></span></a></p><p>Naravno, ceo asortiman uvek možeš poručiti online putem našeg sajta.</p>"
           }
         },
         "question_HmELKT": {
           "type": "question",
           "settings": {
             "question": "<strong>Šta ako proizvod stigne oštećen ili nisam zadovoljan porudžbinom?</strong>",
-            "answer": "<p>Ako vam proizvod stigne oštećen ili neispravan, javite nam se na mejl <strong>kontakt@beobasta.rs</strong> ili na društvenim mrežama. Samo nam napišite šta je problem i mi ćemo preuzeti dalje.</p><p>Reklamacije rešavamo tako što proizvod zamenimo, vratimo novac ili ponudimo drugo odgovarajuće rešenje.</p><p>Preporučujemo da paket proverite odmah po prijemu, kako biste što pre prijavili eventualni problem.</p>"
+            "answer": "<p>Ako ti proizvod stigne oštećen ili neispravan, javi nam se na mejl <strong>kontakt@beobasta.rs</strong> ili na društvenim mrežama. Samo nam napiši šta je problem i mi ćemo preuzeti dalje.</p><p>Reklamacije rešavamo tako što proizvod zamenimo, vratimo novac ili ponudimo drugo odgovarajuće rešenje.</p><p>Preporučujemo da paket proveriš odmah po prijemu, kako bi što pre prijavio/la eventualni problem.</p>"
           }
         },
         "question_tjgGnY": {
           "type": "question",
           "settings": {
             "question": "<strong>Da li nudite pakete proizvoda za poručivanje?</strong>",
-            "answer": "<p>Da, u ponudi imamo različite pakete proizvoda koji omogućavaju uštedu i jednostavniji izbor. Sve aktuelne pakete možete videti ovde:</p><p><strong>https://shop.beobasta.rs/kategorija-proizvoda/paketi-proizvoda/</strong></p>"
+            "answer": "<p>Da, u ponudi imamo različite pakete proizvoda koji omogućavaju uštedu i jednostavniji izbor. Sve aktuelne pakete možeš videti ovde:</p><p><strong>https://shop.beobasta.rs/kategorija-proizvoda/paketi-proizvoda/</strong></p>"
           }
         },
         "question_9MbJy3": {
           "type": "question",
           "settings": {
             "question": "<strong>Da li vaši proizvodi sadrže dodati šećer ili konzervanse?</strong>",
-            "answer": "<p>Trudimo se da izbegavamo dodate šećere i konzervanse kad god je to moguće i da proizvodi budu što prirodniji.</p><p>Ukoliko neki proizvod sadrži dodat šećer ili konzervans, to je jasno naznačeno u njegovom opisu na sajtu i na deklaraciji. Sve sastojke možete uvek proveriti pre kupovine.</p>"
+            "answer": "<p>Trudimo se da izbegavamo dodate šećere i konzervanse kad god je to moguće i da proizvodi budu što prirodniji.</p><p>Ukoliko neki proizvod sadrži dodat šećer ili konzervans, to je jasno naznačeno u njegovom opisu na sajtu i na deklaraciji. Sve sastojke možeš uvek proveriti pre kupovine.</p>"
           }
         },
         "question_KTgx9x": {
           "type": "question",
           "settings": {
             "question": "<strong>Da li je voće koje nudite organsko?</strong>",
-            "answer": "<p>Naše voće nije sertifikovano kao organsko, ali je potpuno bezbedno za konzumaciju. Redovno ga testiramo u stručnim laboratorijama i analize potvrđuju da nema ostataka pesticida.</p><p>To znači da je voće sigurno za decu i odrasle, kao i za svakodnevnu upotrebu. U uzgoju se pridržavamo principa bezbedne poljoprivrede i vodimo računa o kvalitetu, čistoći i kontroli svakog zasada.</p><p>Ako želite da vidite rezultate analiza, možete nam pisati na <strong>kontakt@beobasta.rs</strong> i rado ćemo vam poslati dokumentaciju.</p>"
+            "answer": "<p>Naše voće nije sertifikovano kao organsko, ali je potpuno bezbedno za konzumaciju. Redovno ga testiramo u stručnim laboratorijama i analize potvrđuju da nema ostataka pesticida.</p><p>To znači da je voće sigurno za decu i odrasle, kao i za svakodnevnu upotrebu. U uzgoju se pridržavamo principa bezbedne poljoprivrede i vodimo računa o kvalitetu, čistoći i kontroli svakog zasada.</p><p>Ako želiš da vidiš rezultate analiza, možeš nam pisati na <strong>kontakt@beobasta.rs</strong> i rado ćemo ti poslati dokumentaciju.</p>"
           }
         }
       },
@@ -131,7 +131,7 @@
         "color_scheme": "",
         "separate_section_with_border": true,
         "show_categories": false,
-        "subheading": "Potrebna vam je pomoć?",
+        "subheading": "Potrebna ti je pomoć?",
         "title": "Najčešće postavljena pitanja",
         "content": ""
       }
@@ -148,14 +148,14 @@
         "heading_QqmCmE": {
           "type": "heading",
           "settings": {
-            "text": "niste pronašli odgovor na svoje pitanje?",
+            "text": "nisi pronašao/la odgovor na svoje pitanje?",
             "heading_tag": "h2"
           }
         },
         "richtext_7nPVUn": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Ako niste pronašli odgovor na svoje pitanje, slobodno nam se javite. Tu smo da pomognemo oko bilo kakve nedoumice ili porudžbine.<br/><br/>Možete nas kontaktirati na <a><strong>kontakt@beobasta.rs</strong></a> ili putem poruke na Instagramu i Facebooku.</p>"
+            "content": "<p>Ako nisi pronašao/la odgovor na svoje pitanje, slobodno nam se javi. Tu smo da pomognemo oko bilo kakve nedoumice ili porudžbine.<br/><br/>Možeš nas kontaktirati na <a><strong>kontakt@beobasta.rs</strong></a> ili putem poruke na Instagramu i Facebooku.</p>"
           }
         }
       },

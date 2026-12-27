@@ -532,7 +532,12 @@
         "finalize_order_accessibility_label": "Završi porudžbinu",
         "submit_order_button_label": "Potvrdi porudžbinu",
         "submit": "Potvrdi",
-        "choose_shipping_method": "Izaberi način dostave"
+        "choose_shipping_method": "Izaberi način dostave",
+        "errors": {
+          "buyer_identity": {
+            "phone_number_does_not_match_expected_pattern": "Uneti broj telefona nije u ispravnom formatu."
+          }
+        }
       },
       "payment_summary": {
         "free_label": "BESPLATNO"
@@ -619,7 +624,9 @@
         },
         "shipping_method_rollup_accessibility_label": "Načini dostave",
         "no_rates_for_cart_or_destination_notice": "Nema dostupnih načina dostave za tvoju korpu ili adresu",
-        "invalid_shipping_method_summary_selected": "Izaberi drugu adresu za dostavu da vidiš dostupne načine dostave"
+        "invalid_shipping_method_summary_selected": "Izaberi drugu adresu za dostavu da vidiš dostupne načine dostave",
+        "shipping_line_phone_label": "Broj mobilnog telefona (obavezno)",
+        "shipping_line_delivery_phone_label": "Broj mobilnog telefona"
       },
       "shop_policies": {
         "shipping_policy": "Informacije u vezi transporta i dostave",
@@ -643,7 +650,9 @@
         "phone_tooltip": "Ukoliko pogrešno ukucate broj telefona nećemo biti u mogućnosti da vam pošaljemo porudžbinu niti da vas kontaktiramo.",
         "email_label": "E-mail - ⚠️ PAŽLJIVO UPISATI ",
         "field_tooltip_helper_text": "Na ovu adresu stiže potvrda porudžbine",
-        "optional_postal_code_label": "Poštanski broj (opciono)"
+        "optional_postal_code_label": "Poštanski broj (opciono)",
+        "email_or_phone_placeholder": "E-mail ili broj mobilnog telefona",
+        "phone_country_code_label": "Pozivni broj zemlje"
       },
       "marketing": {
         "accept_marketing_checkbox_label": "Primaj novosti i ponude na email.",
@@ -655,7 +664,8 @@
             "privacy_policy": "Politika privatnosti",
             "description_html": "Prijavom putem SMS-a, saglasni ste da primate periodične automatske marketinške poruke (uključujući podsetnike za napuštenu korpu) na dostavljeni broj telefona. Pristanak nije uslov za kupovinu. Odgovorite sa STOP za odjavu ili POMOC za pomoć. Učestalost poruka varira. Mogu se primeniti standardni troškovi prenosa podataka i poruka operatera. Pogledajte našu <a href=\"https://beobasta.rs/pages/politika-privatnosti\">Politiku privatnosti</a>.",
             "description_transactional_html": "Prijavom putem SMS-a, saglasni ste da primate periodične automatske marketinške poruke (uključujući podsetnike za napuštenu korpu) na dostavljeni broj telefona. Pristanak nije uslov za kupovinu. Odgovorite sa STOP za odjavu ili POMOC za pomoć. Učestalost poruka varira. Mogu se primeniti standardni troškovi prenosa podataka i poruka operatera. Pogledajte našu <a href=\"https://beobasta.rs/pages/politika-privatnosti\">Politiku privatnosti</a>."
-          }
+          },
+          "mobile_phone_number": "Broj mobilnog telefona"
         },
         "post_accept_marketing_checkbox_label": "Uspešno si se prijavio na naš newsletter.",
         "accept_sms_checkbox_label": "Primaj novosti i ponude na sms, Viber i Whatsapp."
@@ -676,7 +686,9 @@
         "different_billing_address_label": "Koristi drugačiju adresu za naplatu",
         "markets_pro_disclaimer_privacy_policy": "Politika privatnosti",
         "markets_pro_disclaimer_express_privacy_policy": "Politika privatnosti",
-        "shipping_rate_updated": "Dostupni načini dostave su ažurirani. Potvrdi izbor pre nego što završiš porudžbinu."
+        "shipping_rate_updated": "Dostupni načini dostave su ažurirani. Potvrdi izbor pre nego što završiš porudžbinu.",
+        "billing_address_invalid_phone": "Ispravi broj telefona u adresi za naplatu za {{label}} {{last_digits}} da bi nastavio.",
+        "billing_address_invalid_phone_no_card": "Ispravi broj telefona u adresi za naplatu da bi nastavio."
       },
       "stock": {
         "item_label": {
@@ -716,7 +728,15 @@
         "address_zip_invalid_for_country_and_province": "Unesi ispravan poštanski broj",
         "address_zip_contains_emojis": "Poštanski broj ne može da sadrži emotikone",
         "address_zip_contains_mathematical_symbols": "Poštanski broj ne može da sadrži matematičke simbole",
-        "address_zip_invalid": "Unesi ispravan poštanski broj"
+        "address_zip_invalid": "Unesi ispravan poštanski broj",
+        "address_phone_blank": "Unesi broj telefona",
+        "address_phone_contains_emojis": "Broj telefona ne može da sadrži emotikone",
+        "address_phone_too_long": "Broj telefona je predugačak",
+        "address_phone_invalid": "Unesi ispravan broj telefona",
+        "shipping_line_phone_blank": "Unesi broj telefona da bi koristio ovaj način dostave",
+        "shipping_line_phone_invalid": "Unesi ispravan broj telefona",
+        "phone_blank": "Unesi broj telefona",
+        "shop_pay_mobile_phone_blank": "Unesi broj mobilnog telefona"
       },
       "wallets": {
         "errors": {
@@ -725,11 +745,14 @@
             "address1": "Unesi adresu",
             "address2": "Unesi stan, sprat i sl.",
             "zip": "Unesi poštanski broj",
-            "billing_zip": "Unesi poštanski broj za adresu za naplatu"
+            "billing_zip": "Unesi poštanski broj za adresu za naplatu",
+            "phone": "Unesi broj telefona"
           },
           "invalid": {
             "postal_code": "Unesi ispravan poštanski broj",
-            "billing_zip": "Unesi ispravan poštanski broj za adresu za naplatu"
+            "billing_zip": "Unesi ispravan poštanski broj za adresu za naplatu",
+            "phone": "Unesi ispravan broj telefona",
+            "billing_phone": "Unesi ispravan broj telefona za adresu za naplatu"
           },
           "formatting": {
             "postal_code_contains_emoji": "Obriši emotikone iz poštanskog broja"

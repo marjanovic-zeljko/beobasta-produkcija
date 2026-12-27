@@ -1,0 +1,57 @@
+{%- comment -%}
+  Merenje predloga u korpi (Beobasta): svaki klik "+ Dodaj" iz predloga / dopune
+  salje anoniman red u Google tabelu "Beobasta – dodato iz predloga u korpi" (preko Google forme).
+  Bez imena i mejla kupca. Gasi se brisanjem render linije u layout/theme.liquid.
+{%- endcomment -%}
+<script>
+(function(){
+  if (window.__bbPredMer) return; window.__bbPredMer = true;
+  var URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfqrHwlip2Cp6a9vS6WoTPQuy6Mgpj7IDQXfNytbovFafAFeQ/formResponse';
+  var E = {tip:'entry.717829256', proizvod:'entry.1526829326', kolicina:'entry.1290031438', cena:'entry.2108356788', korpa:'entry.605433664', fali:'entry.312044845', uz:'entry.601052398', uredjaj:'entry.1239340755'};
+  var PRAG = {{ settings.cart_free_shipping_threshold | default: 6000 | plus: 0 }};
+  var last = {};
+  function send(d){
+    var b = new URLSearchParams();
+    for (var k in d) b.append(E[k], d[k]);
+    try { fetch(URL, {method:'POST', mode:'no-cors', body:b, keepalive:true}); } catch(e){}
+  }
+  function uredjaj(){ return (window.matchMedia('(max-width: 749px)').matches || window.matchMedia('(pointer: coarse)').matches) ? 'telefon' : 'računar'; }
+  function r2(n){ return Math.round(n*100)/100; }
+  document.addEventListener('submit', function(ev){
+    var f = ev.target;
+    if (!f || !f.querySelector || !f.closest || !f.closest('[data-bb-predlozi]')) return;
+    var iz = f.querySelector('input[name="properties[_izvor]"]');
+    if (!iz) return;
+    var vid = String((f.querySelector('input[name="id"]') || {}).value || '');
+    var now = Date.now();
+    if (last[vid] && now - last[vid] < 3000) return;
+    last[vid] = now;
+    var qty = parseInt((f.querySelector('input[name="quantity"]') || {}).value, 10) || 1;
+    var card = f.closest('.bb-predlozi__karta, .bb-dopuna__red');
+    var imeEl = card && card.querySelector('.bb-predlozi__ime, .bb-dopuna__ime');
+    var ime = imeEl ? imeEl.textContent.replace(/\s+/g, ' ').trim() : '';
+    var pz = String((f.querySelector('input[name="properties[_predlozi]"]') || {}).value || '').split('~');
+    var d = {
+      tip: iz.value === 'dopuna-korpa' ? 'dopuna do besplatne dostave' : 'predlog uz proizvod',
+      proizvod: ime, kolicina: qty, cena: '', korpa: '', fali: '',
+      uz: pz[1] || '', uredjaj: uredjaj()
+    };
+    setTimeout(function(){
+      fetch('/cart.js', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(c){
+        var tot = c.total_price / 100;
+        for (var i = 0; i < c.items.length; i++){
+          var it = c.items[i];
+          if (String(it.variant_id) === vid && it.properties && it.properties._izvor === iz.value){
+            d.cena = r2(it.final_price / 100 * qty);
+            if (!d.proizvod) d.proizvod = it.product_title;
+            break;
+          }
+        }
+        d.korpa = r2(tot);
+        d.fali = tot >= PRAG ? 0 : r2(PRAG - tot);
+        send(d);
+      }).catch(function(){ send(d); });
+    }, 2500);
+  }, true);
+})();
+</script>

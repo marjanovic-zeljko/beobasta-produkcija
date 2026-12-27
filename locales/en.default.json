@@ -542,6 +542,9 @@
             "minimum_quantity_not_met": "Količina nekih proizvoda je manja od minimalne.",
             "maximum_quantity_exceeded": "Količina nekih proizvoda je veća od dozvoljene.",
             "quantity_increment_not_met": "Količina nekih proizvoda ne ispunjava uslove porudžbine."
+          },
+          "discount": {
+            "allocations_mismatch": "Kod za popust se promenio. Proveri korpu i pokušaj ponovo."
           }
         },
         "forwarding_indicator": {
@@ -631,7 +634,16 @@
         "price_after_discount_aria_text": "Cena sa popustom",
         "total_price_label": "Ukupna cena",
         "total_updated_label": "Nova ukupna cena:",
-        "total_updated_label_with_price": "Nova ukupna cena: {{ totalPrice }}"
+        "total_updated_label_with_price": "Nova ukupna cena: {{ totalPrice }}",
+        "discount_placeholder": "Kupon kod",
+        "discount_code_applied": "Kupon kod je primenjen",
+        "discount_code_applied_with_code": "Kupon kod {{ code }} je primenjen",
+        "discount_code_removed": "Kupon kod {{ code }} je uklonjen",
+        "discount_code_replaced": "Kupon kod {{ old_code }} je uklonjen, a {{ code }} je primenjen",
+        "discount_code_replaced_multiple": "Više kupon kodova je uklonjeno, a {{ code }} je primenjen",
+        "discount_code_allocations_mismatch": "Kupon kod <strong style=\"text-transform:uppercase\">{{ code }}</strong> se promenio. Proveri korpu i pokušaj ponovo.",
+        "gift_card_and_discount_title": "Kupon kod ili poklon kartica",
+        "gift_card_and_discount_label": "Kupon kod ili poklon kartica"
       },
       "shipping": {
         "free_rate_label": "📦",
@@ -834,6 +846,11 @@
       "editor": {
         "navigation": {
           "store_logo_accessibility_label": "Idi na početnu stranu prodavnice"
+        }
+      },
+      "embed": {
+        "errors": {
+          "discount_invalid": "Ovaj kod za popust ne može da se primeni na ovu porudžbinu."
         }
       }
     },

@@ -531,7 +531,8 @@
         "contact_us_html": "Kontaktirajte nas za više informacija",
         "finalize_order_accessibility_label": "Završi porudžbinu",
         "submit_order_button_label": "Potvrdi porudžbinu",
-        "submit": "Potvrdi"
+        "submit": "Potvrdi",
+        "choose_shipping_method": "Izaberi način dostave"
       },
       "payment_summary": {
         "free_label": "BESPLATNO"
@@ -600,7 +601,8 @@
           "one": "Ukupno {{count}} proizvod",
           "other": "Ukupno {{count}} proizvoda"
         },
-        "cart_does_not_meet_discount_requirements_notice": "Nažalost, ovaj kod ne važi za proizvod ili neki od prozvoda koji se nalazi u porudžbini."
+        "cart_does_not_meet_discount_requirements_notice": "Nažalost, ovaj kod ne važi za proizvod ili neki od prozvoda koji se nalazi u porudžbini.",
+        "updated_shipping_method": "Način dostave je promenjen: {{ shipping_method }}"
       },
       "shipping": {
         "free_rate_label": "📦",
@@ -655,7 +657,8 @@
       },
       "customer_account": {
         "save_my_information_label": "Sačuvaj unete informacije za sledeći put",
-        "sign_in_link_label": "Prijavi se"
+        "sign_in_link_label": "Prijavi se",
+        "invalid_shipping_method_summary": "Izaberi ispravnu adresu za dostavu da vidiš dostupne načine dostave"
       },
       "shipping_errors": {
         "empty_state": "Unesi svoju adresu za isporuku kako bi video dostupne metode dostave."

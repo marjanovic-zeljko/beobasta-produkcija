@@ -643,7 +643,16 @@
         "discount_code_replaced_multiple": "Više kupon kodova je uklonjeno, a {{ code }} je primenjen",
         "discount_code_allocations_mismatch": "Kupon kod <strong style=\"text-transform:uppercase\">{{ code }}</strong> se promenio. Proveri korpu i pokušaj ponovo.",
         "gift_card_and_discount_title": "Kupon kod ili poklon kartica",
-        "gift_card_and_discount_label": "Kupon kod ili poklon kartica"
+        "gift_card_and_discount_label": "Kupon kod ili poklon kartica",
+        "gift_card_and_discount_placeholder": "Kupon kod ili poklon kartica",
+        "add_discount_or_gift_card": "Dodaj kupon kod ili poklon karticu",
+        "discount_requires_customer_notice": "Unesi podatke za dostavu da bi primenio kupon kod <strong style=\"text-transform:uppercase\">{{ code }}</strong>",
+        "customer_does_not_meet_discount_requirements_notice": "Kupon kod <strong style=\"text-transform:uppercase\">{{ code }}</strong> trenutno nije dostupan za tebe",
+        "eligible_customer_missing_notice": "Kupon kod <strong style=\"text-transform:uppercase\">{{ code }}</strong> važi samo za određene kupce",
+        "shipping_information_does_not_meet_discount_requirements_notice": "Kupon kod <strong style=\"text-transform:uppercase\">{{ code }}</strong> ne važi za tvoju adresu za dostavu",
+        "customer_already_used_once_per_customer_discount_notice": "Kupon kod <strong style=\"text-transform:uppercase\">{{ code }}</strong> je već iskorišćen",
+        "discount_code_aria_text": "Kupon kod",
+        "maximum_discount_code_limit_reached": "Dostignut je najveći broj kupon kodova. Ukloni postojeći kod da bi koristio <strong style=\"text-transform:uppercase\">{{ code }}</strong>."
       },
       "shipping": {
         "free_rate_label": "📦",
@@ -727,7 +736,20 @@
         "shipping_rate_updated": "Dostupni načini dostave su ažurirani. Potvrdi izbor pre nego što završiš porudžbinu.",
         "billing_address_invalid_phone": "Ispravi broj telefona u adresi za naplatu za {{label}} {{last_digits}} da bi nastavio.",
         "billing_address_invalid_phone_no_card": "Ispravi broj telefona u adresi za naplatu da bi nastavio.",
-        "technical_error": "Plaćanje trenutno ne može da se obradi zbog tehničkog problema. Pokušaj ponovo za nekoliko minuta."
+        "technical_error": "Plaćanje trenutno ne može da se obradi zbog tehničkog problema. Pokušaj ponovo za nekoliko minuta.",
+        "discount_button_action_label": "Primeni kupon",
+        "discount_codes_removed_summary": {
+          "one": "Uklonjen je {{ count }} kupon kod",
+          "other": "Uklonjeno je kupon kodova: {{ count }}"
+        },
+        "discount_codes_modified_summary": {
+          "one": "Izmenjen je {{ count }} kupon kod",
+          "other": "Izmenjeno je kupon kodova: {{ count }}"
+        },
+        "discount_codes_removed_or_modified_summary": {
+          "one": "{{ count }} kupon kod je uklonjen ili izmenjen",
+          "other": "Uklonjeno ili izmenjeno kupon kodova: {{ count }}"
+        }
       },
       "stock": {
         "item_label": {
@@ -852,6 +874,9 @@
         "errors": {
           "discount_invalid": "Ovaj kod za popust ne može da se primeni na ovu porudžbinu."
         }
+      },
+      "discount_errors": {
+        "generic_error": "Porudžbina nije obrađena jer kupon kod više ne važi. Proveri ukupan iznos i pokušaj ponovo."
       }
     },
     "addresses": {

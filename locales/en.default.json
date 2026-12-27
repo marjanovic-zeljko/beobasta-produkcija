@@ -537,6 +537,11 @@
           "buyer_identity": {
             "phone_number_does_not_match_expected_pattern": "Uneti broj telefona nije u ispravnom formatu.",
             "buyer_identity_presentment_currency_does_not_match": "Došlo je do greške pri obradi porudžbine. Pokušaj ponovo za nekoliko minuta."
+          },
+          "merchandise": {
+            "minimum_quantity_not_met": "Količina nekih proizvoda je manja od minimalne.",
+            "maximum_quantity_exceeded": "Količina nekih proizvoda je veća od dozvoljene.",
+            "quantity_increment_not_met": "Količina nekih proizvoda ne ispunjava uslove porudžbine."
           }
         },
         "forwarding_indicator": {

@@ -825,6 +825,11 @@
       },
       "tooltip": {
         "accessibility_label_context": "Više informacija: {{ context }}"
+      },
+      "editor": {
+        "navigation": {
+          "store_logo_accessibility_label": "Idi na početnu stranu prodavnice"
+        }
       }
     },
     "addresses": {

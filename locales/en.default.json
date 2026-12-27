@@ -572,7 +572,10 @@
         "contact_us": "Kontaktirajte nas",
         "contact_us_lowercase": "Kontaktirajte nas",
         "confirmed": "Potvrđeno",
-        "order_updates_submit_subscription": "Potvrdi"
+        "order_updates_submit_subscription": "Potvrdi",
+        "fulfillment": {
+          "product_image_label": "Slika proizvoda"
+        }
       },
       "order_summary": {
         "free_total_label": "📦",
@@ -608,7 +611,8 @@
         },
         "cart_does_not_meet_discount_requirements_notice": "Nažalost, ovaj kod ne važi za proizvod ili neki od prozvoda koji se nalazi u porudžbini.",
         "updated_shipping_method": "Način dostave je promenjen: {{ shipping_method }}",
-        "shopping_cart_label": "Korpa"
+        "shopping_cart_label": "Korpa",
+        "product_image_label": "Slika proizvoda"
       },
       "shipping": {
         "free_rate_label": "📦",

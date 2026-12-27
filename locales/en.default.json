@@ -736,7 +736,13 @@
         "shipping_line_phone_blank": "Unesi broj telefona da bi koristio ovaj način dostave",
         "shipping_line_phone_invalid": "Unesi ispravan broj telefona",
         "phone_blank": "Unesi broj telefona",
-        "shop_pay_mobile_phone_blank": "Unesi broj mobilnog telefona"
+        "shop_pay_mobile_phone_blank": "Unesi broj mobilnog telefona",
+        "address_city_too_long": "Naziv opštine je predugačak",
+        "address_city_contains_emojis": "Opština ne može da sadrži emotikone",
+        "address_city_contains_html_tags": "Opština ne može da sadrži HTML oznake",
+        "address_city_contains_url": "Opština ne može da sadrži link",
+        "address_city_contains_email": "Opština ne može da sadrži e-mail adresu",
+        "address_city_contains_mathematical_symbols": "Opština ne može da sadrži matematičke simbole"
       },
       "wallets": {
         "errors": {
@@ -746,7 +752,8 @@
             "address2": "Unesi stan, sprat i sl.",
             "zip": "Unesi poštanski broj",
             "billing_zip": "Unesi poštanski broj za adresu za naplatu",
-            "phone": "Unesi broj telefona"
+            "phone": "Unesi broj telefona",
+            "billing_city": "Unesi opštinu za adresu za naplatu"
           },
           "invalid": {
             "postal_code": "Unesi ispravan poštanski broj",

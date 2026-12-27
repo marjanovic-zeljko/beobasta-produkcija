@@ -616,7 +616,10 @@
         "cost_table_title": "Pregled troškova",
         "price_before_discount_aria_text": "Cena bez popusta",
         "original_price": "Cena bez popusta",
-        "price_after_discount_aria_text": "Cena sa popustom"
+        "price_after_discount_aria_text": "Cena sa popustom",
+        "total_price_label": "Ukupna cena",
+        "total_updated_label": "Nova ukupna cena:",
+        "total_updated_label_with_price": "Nova ukupna cena: {{ totalPrice }}"
       },
       "shipping": {
         "free_rate_label": "📦",

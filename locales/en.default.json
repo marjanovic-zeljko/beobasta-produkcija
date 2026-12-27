@@ -528,7 +528,8 @@
         "cart": "Korpa",
         "back_to_cart": "Vrati se u korpu",
         "choose_billing_address": "Izaberi adresu za plaćanje",
-        "contact_us_html": "Kontaktirajte nas za više informacija"
+        "contact_us_html": "Kontaktirajte nas za više informacija",
+        "finalize_order_accessibility_label": "Završi porudžbinu"
       },
       "payment_summary": {
         "free_label": "BESPLATNO"
@@ -582,7 +583,8 @@
           "ship_to_address": "Pošalji na adresu"
         },
         "discount_discovery": {
-          "add_code": "Dodaj popust"
+          "add_code": "Dodaj popust",
+          "back_to_finalize_order": "Nazad na porudžbinu"
         },
         "number_items": {
           "one": "{{count}} Proizvod",

@@ -35,7 +35,9 @@
           "type": "newsletter",
           "settings": {
             "title": "Newsletter",
-            "content": "<p>Prijavite se na naš newsletter da biste primali ekskluzivne ponude.</p>"
+            "content": "<p>Ostavi mejl i kod ti stiže odmah u inbox.</p>",
+            "headline": "Preuzmi <em>15% popusta</em> na prvu kupovinu",
+            "footnote": "Bez spama. Odjava jednim klikom."
           }
         },
         "links": {

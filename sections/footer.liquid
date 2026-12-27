@@ -17,6 +17,17 @@
   {%- if should_hide -%}
   #shopify-section-{{ section.id }} { display: none !important; }
   {%- endif -%}
+
+  .footer-newsletter__headline {
+    font-family: var(--heading-font-family);
+    font-weight: 700;
+    font-size: 1.625rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .footer-newsletter__headline em { font-style: normal; color: #ddb957; }
+  .footer-newsletter__footnote { font-size: 0.75rem; opacity: 0.7; margin: 0; }
 </style>
 
 {%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5 -%}
@@ -99,6 +110,10 @@
                       <p class="h6">{{ block.settings.title }}</p>
                     {%- endif -%}
 
+
+                    {%- if block.settings.headline != blank -%}
+                      <p class="footer-newsletter__headline">{{ block.settings.headline }}</p>
+                    {%- endif -%}
                     {%- if block.settings.content != blank -%}
                       <div class="prose text-subdued">
                         {{- block.settings.content -}}
@@ -106,6 +121,10 @@
                     {%- endif -%}
 
                     <div id="salesmanago-signup-form-footer"></div>
+
+                    {%- if block.settings.footnote != blank -%}
+                      <p class="footer-newsletter__footnote">{{ block.settings.footnote }}</p>
+                    {%- endif -%}
                   </div>
 
               {%- endcase -%}
@@ -344,10 +363,22 @@
           "default": "Newsletter"
         },
         {
+          "type": "inline_richtext",
+          "id": "headline",
+          "label": "Istaknuti naslov (kurziv = zlatna boja)",
+          "default": "Preuzmi <em>15% popusta</em> na prvu kupovinu"
+        },
+        {
           "type": "richtext",
           "id": "content",
           "label": "t:global.text.content",
           "default": "<p>Sign up to our newsletter to receive exclusive offers.</p>"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "footnote",
+          "label": "Napomena ispod forme",
+          "default": "Bez spama. Odjava jednim klikom."
         }
       ]
     }

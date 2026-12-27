@@ -797,6 +797,11 @@
           "shipping_method_title": "Način dostave",
           "change_shipping_method_link_label": "Promeni način dostave"
         }
+      },
+      "error_page": {
+        "terminal": {
+          "title": "Došlo je do greške pri poručivanju"
+        }
       }
     },
     "addresses": {

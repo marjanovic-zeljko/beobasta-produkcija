@@ -41,7 +41,7 @@
     .bbx h3{font-size:23px}
     .bbx-opts{gap:6px}
     .bbx-opt{padding:10px 14px}
-    .bbx textarea{height:52px}
+    .bbx textarea{height:64px}
   }
 </style>
 <script>
@@ -125,8 +125,8 @@
       + '<h3 id="bbx-t">'+esc(C.title)+'</h3><p class="bbx-sub">'+esc(C.sub)+'</p>'
       + '<div class="bbx-anon">🔒 Odgovor je potpuno anoniman</div>'
       + '<div class="bbx-opts" role="radiogroup" aria-label="Razlog">'
-      + O.map(function(o,i){ return '<button type="button" class="bbx-opt" role="radio" aria-checked="false" data-i="'+i+'"><span class="e" aria-hidden="true">'+o[0]+'</span>'+o[1]+'<span class="r" aria-hidden="true"></span></button>'+(i===5?'<textarea class="drugo" hidden placeholder="Napiši šta te je sprečilo (nije obavezno)" aria-label="Šta te je sprečilo"></textarea>':''); }).join('')
-      + '</div><textarea class="opsti" placeholder="Hoćeš da dodaš nešto? (nije obavezno)" aria-label="Komentar"></textarea>'
+      + O.map(function(o,i){ return '<button type="button" class="bbx-opt" role="radio" aria-checked="false" data-i="'+i+'"><span class="e" aria-hidden="true">'+o[0]+'</span>'+o[1]+'<span class="r" aria-hidden="true"></span></button>'+(i===5?'<textarea class="drugo" hidden placeholder="Napiši šta te je sprečilo. Nije obavezno, ali nam mnogo znači radi unapređenja usluge." aria-label="Šta te je sprečilo"></textarea>':''); }).join('')
+      + '</div><textarea class="opsti" placeholder="Hoćeš da dodaš nešto? Nije obavezno, ali nam mnogo znači radi unapređenja usluge." aria-label="Komentar"></textarea>'
       + '<button type="button" class="bbx-btn" disabled>Pošalji odgovor</button><button type="button" class="bbx-no">Ne, hvala</button></div>';
     document.body.appendChild(ov);
     requestAnimationFrame(function(){ ov.classList.add('is-open'); });

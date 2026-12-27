@@ -83,8 +83,8 @@
   var sel = SLUG.indexOf(q); if (sel < 0 && /^[0-5]$/.test(q||'')) sel = +q;
   box.innerHTML = '<h1 id="bbo-t">'+esc(C.title)+'</h1><p class="bbo-sub">'+esc(C.sub)+'</p>'
     + '<div class="bbo-opts" role="radiogroup" aria-label="Razlog">'
-    + O.map(function(o,i){ return '<button type="button" class="bbo-opt" role="radio" aria-checked="'+(i===sel)+'" data-i="'+i+'"><span class="e" aria-hidden="true">'+o[0]+'</span>'+o[1]+'<span class="r" aria-hidden="true"></span></button>'+(i===5?'<textarea class="drugo" '+(sel===5?'':'hidden ')+'placeholder="Napiši šta te je sprečilo (nije obavezno)" aria-label="Šta te je sprečilo"></textarea>':''); }).join('')
-    + '</div><textarea class="opsti" '+(sel===5?'hidden ':'')+'placeholder="Hoćeš da dodaš nešto? (nije obavezno)" aria-label="Komentar"></textarea>'
+    + O.map(function(o,i){ return '<button type="button" class="bbo-opt" role="radio" aria-checked="'+(i===sel)+'" data-i="'+i+'"><span class="e" aria-hidden="true">'+o[0]+'</span>'+o[1]+'<span class="r" aria-hidden="true"></span></button>'+(i===5?'<textarea class="drugo" '+(sel===5?'':'hidden ')+'placeholder="Napiši šta te je sprečilo. Nije obavezno, ali nam mnogo znači radi unapređenja usluge." aria-label="Šta te je sprečilo"></textarea>':''); }).join('')
+    + '</div><textarea class="opsti" '+(sel===5?'hidden ':'')+'placeholder="Hoćeš da dodaš nešto? Nije obavezno, ali nam mnogo znači radi unapređenja usluge." aria-label="Komentar"></textarea>'
     + '<button type="button" class="bbo-btn" id="bbo-s"'+(sel<0?' disabled':'')+'>Pošalji odgovor</button>';
   var drugo = box.querySelector('textarea.drugo'), opsti = box.querySelector('textarea.opsti'), btn = document.getElementById('bbo-s');
   box.addEventListener('click', function(e){

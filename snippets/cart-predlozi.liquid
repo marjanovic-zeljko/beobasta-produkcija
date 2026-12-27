@@ -8,6 +8,12 @@
   assign rezim = 'parovi'
   assign izabrani = ','
   assign odnos = 100
+  assign vec_dodato = false
+  for li in cart.items
+    if li.properties._izvor != blank
+      assign vec_dodato = true
+    endif
+  endfor
   for li in cart.items
     if li.final_price > 0
       assign last = li
@@ -15,7 +21,7 @@
     endif
   endfor
 
-  if last
+  if last and vec_dodato == false
     assign kategorije = ',zimnica,detoks,hladno-cedeni-sokovi,tradicionalni-proizvodi,gusti-sokovi-1,vocni-namazi,smrznuto-voce-i-povrce,smrznute-pite-i-hlebovi,sladoled,potazi,'
     assign smrznuto = ',smrznuto-voce-i-povrce,smrznute-pite-i-hlebovi,sladoled,'
 

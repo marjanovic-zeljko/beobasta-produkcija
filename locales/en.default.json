@@ -537,6 +537,11 @@
           "buyer_identity": {
             "phone_number_does_not_match_expected_pattern": "Uneti broj telefona nije u ispravnom formatu."
           }
+        },
+        "forwarding_indicator": {
+          "new_window": "Otvara se u novom prozoru.",
+          "external": "Otvara spoljni sajt.",
+          "external_and_new_window": "Otvara spoljni sajt u novom prozoru."
         }
       },
       "payment_summary": {

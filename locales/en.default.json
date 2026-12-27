@@ -615,7 +615,8 @@
         "product_image_label": "Slika proizvoda",
         "cost_table_title": "Pregled troškova",
         "price_before_discount_aria_text": "Cena bez popusta",
-        "original_price": "Cena bez popusta"
+        "original_price": "Cena bez popusta",
+        "price_after_discount_aria_text": "Cena sa popustom"
       },
       "shipping": {
         "free_rate_label": "📦",

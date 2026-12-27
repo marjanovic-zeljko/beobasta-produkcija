@@ -614,8 +614,12 @@
         "different_shipping_method_summary": "Unesi drugu adresu za dostavu da vidiš dostupne načine dostave",
         "invalid_shipping_method_summary": "Unesi ispravnu adresu za dostavu da vidiš dostupne načine dostave",
         "method_summary": {
-          "incomplete_address_entered": "Unesi celu adresu za dostavu da vidiš dostupne načine dostave"
-        }
+          "incomplete_address_entered": "Unesi celu adresu za dostavu da vidiš dostupne načine dostave",
+          "incomplete_address_selected": "Izaberi celu adresu za dostavu da vidiš dostupne načine dostave"
+        },
+        "shipping_method_rollup_accessibility_label": "Načini dostave",
+        "no_rates_for_cart_or_destination_notice": "Nema dostupnih načina dostave za tvoju korpu ili adresu",
+        "invalid_shipping_method_summary_selected": "Izaberi drugu adresu za dostavu da vidiš dostupne načine dostave"
       },
       "shop_policies": {
         "shipping_policy": "Informacije u vezi transporta i dostave",

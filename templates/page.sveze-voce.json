@@ -437,7 +437,7 @@
           "type": "faq_item",
           "settings": {
             "question": "Kako da poručim i platim?",
-            "answer": "<p>Poručivanje se vrši dodavanjem proizvoda u korpu. Dodavanje možeš ponavljati sve dok ne poručiš sve što želiš. Ako ti je potrebna pomoć, možeš nas kontaktirati putem društvenih mreža ili e-maila. Plaćanje se vrši pouzećem nakon isporuke.</p>",
+            "answer": "<p>Poručivanje se vrši dodavanjem proizvoda u korpu. Dodavanje možeš ponavljati sve dok ne poručiš sve što želiš. Ako ti je potrebna pomoć, možeš nas kontaktirati putem društvenih mreža ili e-maila. Plaćanje se vrši pouzećem ili transferom na poslovni račun nakon dostavljenih instrukcija od strane vozača.</p>",
             "open_by_default": false
           }
         },
@@ -445,7 +445,7 @@
           "type": "faq_item",
           "settings": {
             "question": "Gde je sve moguća dostava?",
-            "answer": "<p>Dostava za Beograd (za opštine: Čukarica, Novi Beograd, Rakovica, Palilula, Savski venac, Stari grad, Surčin, Voždovac, Vračar, Zemun i Zvezdara), Novi Sad (uključujući Sremsku Kamenicu, Petrovaradin, Futog), Stare i Nove Banovce, Staru i Novu Pazovu, Inđiju, Pančevo i Mladenovac.<br/><br/></p>",
+            "answer": "<p>Dostava za Beograd (za opštine: Čukarica, Novi Beograd, Rakovica, Palilula, Savski venac, Stari grad, Surčin, Voždovac, Vračar, Zemun i Zvezdara), Novi Sad (uključujući Sremsku Kamenicu, Petrovaradin, Veternik, Futog), Stare i Nove Banovce, Staru i Novu Pazovu, Inđiju, Pančevo i Mladenovac. Na ovim teritorijama dostavu vršimo ličnim vozilima. Porudžbine van zone dostave koje sadrže sveže voće se automatski poništavaju.</p>",
             "open_by_default": false
           }
         },

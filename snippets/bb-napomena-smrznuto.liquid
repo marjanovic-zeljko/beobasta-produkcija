@@ -3,11 +3,11 @@
 {%- endcomment -%}
 {%- liquid
   assign bb_title = 'Napomena: smrznut proizvod'
-  assign bb_text = 'Ovaj proizvod je smrznut i dostavljamo ga <strong>isključivo našim vozilima.</strong> Nemoj ga dodavati u korpu ukoliko nisi u <strong>Beogradu, Novom Sadu i okolini.</strong>'
+  assign bb_text = 'Ovaj proizvod je smrznut i dostavljamo ga <strong>isključivo našim vozilima.</strong> Nemoj ga dodavati u korpu ukoliko nisi u <strong>zoni dostave</strong> (Beograd, Novi Sad, Pančevo, Inđija, Stara i Nova Pazova, Stari i Novi Banovci, Mladenovac).'
   case product.handle
     when 'gvozdje-paket'
       assign bb_title = 'Napomena: paket sadrži 1 smrznut proizvod'
-      assign bb_text = '<strong>Sok od spanaća</strong> u ovom paketu je smrznut i dostavljamo ga isključivo našim vozilima. Ako nisi u <strong>Beogradu, Novom Sadu i okolini</strong>, paket ti stiže <strong>bez njega, po umanjenoj ceni.</strong>'
+      assign bb_text = '<strong>Sok od spanaća</strong> u ovom paketu je smrznut i dostavljamo ga isključivo našim vozilima. Ako nisi u <strong>zoni dostave</strong>, paket ti stiže <strong>bez njega, po umanjenoj ceni.</strong>'
   endcase
 -%}
 <a class="bb-frozen-note" href="https://beobasta.rs/pages/nacin-placanja-i-troskovi-transporta">

@@ -829,5 +829,54 @@
         "info": "t:theme_settings.favicon.image_info"
       }
     ]
+  },
+  {
+    "name": "Pop-up pri napuštanju korpe",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "bbx_enabled",
+        "label": "Prikaži pop-up „zašto nisi završio porudžbinu“",
+        "default": true,
+        "info": "Iskače jednom u 30 dana kupcu koji ima nešto u korpi i krene da napusti sajt. Test: dodaj ?exit_test=show na adresu sajta."
+      },
+      {
+        "type": "text",
+        "id": "bbx_form_url",
+        "label": "Link Google forme za odgovore",
+        "default": "https://docs.google.com/forms/d/e/1FAIpQLSeKqJtI-WhdApmZpZ2IGqUp0KtPITjKClKq3-GT3OEY8fFUNg/viewform"
+      },
+      {
+        "type": "text",
+        "id": "bbx_title",
+        "label": "Naslov",
+        "default": "Pre nego što odeš…"
+      },
+      {
+        "type": "textarea",
+        "id": "bbx_subtitle",
+        "label": "Tekst ispod naslova",
+        "default": "Tvoja korpa je sačuvana. Šta te je sprečilo da završiš porudžbinu? Jedan klik, a nama mnogo znači."
+      },
+      {
+        "type": "text",
+        "id": "bbx_akcija",
+        "label": "Trenutna akcija (odgovor „Cena“)",
+        "default": "Novogodišnji popust −25% na sve proizvode je već uračunat u tvojoj korpi.",
+        "info": "Obriši tekst kad akcija prođe."
+      },
+      {
+        "type": "number",
+        "id": "bbx_prag_jeftinija",
+        "label": "Prag za jeftiniju dostavu (RSD)",
+        "default": 2500
+      },
+      {
+        "type": "number",
+        "id": "bbx_prag_besplatna",
+        "label": "Prag za besplatnu dostavu (RSD)",
+        "default": 6000
+      }
+    ]
   }
 ]

@@ -1,0 +1,216 @@
+{%- comment -%}
+  Pop-up „Pre nego što odeš…“: pita kupca sa punom korpom zašto nije završio porudžbinu.
+  Podešavanja: Teme > Prilagodi > Podešavanja teme > Pop-up pri napuštanju korpe.
+  Odgovori idu anonimno u Google formu (tabela). Test: dodaj ?exit_test=1 na adresu (ponovo dozvoli prikaz), ?exit_test=show (prikaži odmah).
+{%- endcomment -%}
+{%- if settings.bbx_enabled and request.page_type != 'password' -%}
+<style>
+  .bbx-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147483000;display:flex;align-items:center;justify-content:center;font-family:var(--text-font-family);color:#1c1c1c;opacity:0;transition:opacity .2s}
+  .bbx-ov.is-open{opacity:1}
+  .bbx{--bbx-navy:rgb(47,52,110);background:#fff;width:460px;max-width:calc(100% - 32px);max-height:92vh;overflow:auto;border-radius:4px;border-top:4px solid rgb(221,185,87);padding:34px 36px 28px;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.2);box-sizing:border-box;transform:translateY(12px);transition:transform .25s}
+  .bbx-ov.is-open .bbx{transform:none}
+  .bbx *{box-sizing:border-box}
+  .bbx-grab{display:none;width:40px;height:4px;border-radius:4px;background:#ddd;margin:0 auto 14px}
+  .bbx-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:none;font-size:24px;line-height:36px;color:#1c1c1c;cursor:pointer;padding:0}
+  .bbx h3{font-family:var(--heading-font-family);text-transform:uppercase;letter-spacing:.02em;font-weight:400;font-size:27px;line-height:1.15;margin:0 34px 8px 0;color:#1c1c1c}
+  .bbx-sub{font-size:14px;line-height:1.5;color:#555;margin:0 0 14px}
+  .bbx-anon{display:inline-block;background:#f4f4f8;color:var(--bbx-navy);font-size:13px;padding:7px 12px;border-radius:20px;margin:-4px 0 14px}
+  .bbx-opts{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;padding:0;border:0}
+  .bbx-opt{display:flex;align-items:center;gap:12px;width:100%;border:1px solid #d9d9d9;padding:11px 14px;font:15px/1.3 var(--text-font-family);background:#fff;text-align:left;border-radius:10px;color:#1c1c1c;cursor:pointer;letter-spacing:0;text-transform:none}
+  .bbx-opt .e{font-size:18px;width:22px;text-align:center;flex:none}
+  .bbx-opt .r{margin-left:auto;width:18px;height:18px;border-radius:50%;border:1px solid #bbb;flex:none}
+  .bbx-opt[aria-checked=true]{border-color:var(--bbx-navy);background:#f4f4f8;box-shadow:inset 0 0 0 1px var(--bbx-navy)}
+  .bbx-opt[aria-checked=true] .r{border:5px solid var(--bbx-navy)}
+  .bbx textarea{display:block;width:100%;border:1px solid #d9d9d9;padding:11px 13px;font:16px/1.4 var(--text-font-family);height:68px;resize:none;margin:0 0 14px;border-radius:0;color:#1c1c1c;background:#fff}
+  .bbx textarea[hidden]{display:none}
+  .bbx textarea.drugo{border:2px solid var(--bbx-navy);margin:0 0 4px;height:76px;border-radius:10px}
+  .bbx-btn{display:block;width:100%;background:var(--bbx-navy);color:#fff;border:0;border-radius:30px;padding:14px;font:400 14px/1.65 var(--text-font-family);text-transform:uppercase;letter-spacing:.18em;cursor:pointer}
+  .bbx-btn[disabled]{opacity:.35;cursor:default}
+  .bbx-no{display:block;margin:12px auto 0;background:none;border:0;font:13px var(--text-font-family);color:#777;text-decoration:underline;cursor:pointer}
+  .bbx-ok{text-align:center}
+  .bbx-ok .big{font-size:40px;margin-bottom:6px}
+  .bbx-ok h3{margin:0 0 8px}
+  .bbx-tip{background:#f4f4f8;color:#1c1c1c;padding:14px 16px;text-align:left;font-size:14px;line-height:1.5;margin:14px 0 16px;border-radius:8px}
+  .bbx-tip p{margin:0 0 8px}.bbx-tip p:last-child{margin:0}
+  .bbx-tip a{color:var(--bbx-navy);font-weight:600;text-decoration:underline}
+  .bbx-bar{height:6px;background:#dfe0ea;border-radius:6px;margin-top:10px;overflow:hidden}.bbx-bar i{display:block;height:100%;background:rgb(48,122,7)}
+  @media (max-width:749px){
+    .bbx-ov{align-items:flex-end}
+    .bbx{width:100%;max-width:100%;max-height:88vh;border-radius:16px 16px 0 0;padding:14px 20px 22px;transform:translateY(40px)}
+    .bbx-grab{display:block}
+    .bbx h3{font-size:23px}
+    .bbx-opts{gap:6px}
+    .bbx-opt{padding:10px 14px}
+    .bbx textarea{height:52px}
+  }
+</style>
+<script>
+(function(){
+  var C = {
+    formUrl: {{ settings.bbx_form_url | json }},
+    title: {{ settings.bbx_title | json }},
+    sub: {{ settings.bbx_subtitle | json }},
+    akcija: {{ settings.bbx_akcija | json }},
+    prag1: {{ settings.bbx_prag_jeftinija | default: 2500 }},
+    prag2: {{ settings.bbx_prag_besplatna | default: 6000 }}
+  };
+  var E = {razlog:'entry.1402282936', komentar:'entry.198167586', iznos:'entry.332021266', proizvodi:'entry.98027939', uredjaj:'entry.1926036812', stranica:'entry.1827587557'};
+  var KEY = 'bbExitPopup', DAYS = 30, MIN_MS = 8000, t0 = Date.now();
+  var q = new URLSearchParams(location.search).get('exit_test');
+  if (q) { try { localStorage.removeItem(KEY); sessionStorage.setItem('bbExitTest','1'); } catch(e){} }
+  var test = false; try { test = sessionStorage.getItem('bbExitTest') === '1'; } catch(e){}
+  var open = false;
+
+  function shownRecently(){ if (test) return false; try { var v = +localStorage.getItem(KEY); return v && (Date.now() - v) < DAYS*864e5; } catch(e){ return false; } }
+  function markShown(){ try { localStorage.setItem(KEY, String(Date.now())); } catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' RSD'; }
+  function isMobile(){ return window.matchMedia('(max-width: 749px)').matches || window.matchMedia('(pointer: coarse)').matches; }
+  function otherPopupOpen(){
+    var els = document.querySelectorAll('[id*="salesmanago"],[class*="salesmanago"],[id*="sm-popup"],[class*="sm-popup"]');
+    for (var i=0;i<els.length;i++){ var s = getComputedStyle(els[i]); if (s.position==='fixed' && s.display!=='none' && s.visibility!=='hidden' && els[i].offsetHeight>50) return true; }
+    return false;
+  }
+
+  var O = [
+    ['🚚','Dostava mi je skupa'],
+    ['💳','Želim da platim karticom'],
+    ['❄️','Ne dostavljate smrznuto do mene'],
+    ['💰','Cena mi je previsoka'],
+    ['👀','Samo gledam, poručiću kasnije'],
+    ['✏️','Nešto drugo']
+  ];
+
+  function tipFor(r, cart){
+    var tot = cart.total_price/100;
+    if (r===0){
+      var p1 = C.prag1, p2 = C.prag2, bar = '<div class="bbx-bar"><i style="width:'+Math.min(100,tot/p2*100)+'%"></i></div>';
+      if (tot >= p2) return '<p>🚚 <b>Tvoja dostava je već besplatna</b>, jer je korpa preko 6.000 RSD.</p>';
+      var t = '<p>🚚 Dostava je <b>450 RSD</b>, za porudžbine od <b>2.500 RSD</b> samo <b>350 RSD</b>, a od <b>6.000 RSD</b> je <b>besplatna</b>.</p>';
+      if (tot < p1) t += '<p>U korpi imaš '+fmt(tot)+'. Do jeftinije dostave fali ti još <b>'+fmt(p1-tot)+'</b>, a do besplatne <b>'+fmt(p2-tot)+'</b>.</p>';
+      else t += '<p>U korpi imaš '+fmt(tot)+'. Do besplatne dostave fali ti još <b>'+fmt(p2-tot)+'</b>.</p>';
+      return t + bar;
+    }
+    if (r===1) return '<p>💳 Razumemo te! Plaćanje karticom uvodimo uskoro.</p><p>Do tada možeš da platiš <b>pouzećem</b> (gotovinom kuriru) ili <b>uplatom na račun</b>, ako ti to odgovara.</p>';
+    if (r===2) return '<p>❄️ Smrznute proizvode vozimo <b>našim vozilima u zoni dostave</b>. Sve ostalo šaljemo <b>BEX-om po celoj Srbiji</b>.</p>';
+    if (r===3){
+      var t3 = '<p>💰 Evo kako možeš da uštediš:</p>';
+      if (C.akcija) t3 += '<p>🎄 '+esc(C.akcija)+'</p>';
+      t3 += '<p>📦 <b>Paketi proizvoda</b> su i do 30% povoljniji nego kad iste proizvode kupuješ pojedinačno. <a href="/search?q=paket&type=product" data-bbx-close>Pogledaj pakete</a></p>';
+      t3 += '<p>✉️ Prijavi se na <b>newsletter</b> i dobij <b>15% popusta</b> na prvu kupovinu, a često šaljemo i akcije samo za pretplatnike. <a href="#salesmanago-signup-form-footer" data-bbx-close data-bbx-news>Prijavi se</a></p>';
+      return t3;
+    }
+    if (r===4) return '<p>🛒 Tvoja korpa ostaje sačuvana, pa možeš da nastaviš kad god poželiš.</p>';
+    return '';
+  }
+
+  function close(ov){ ov.classList.remove('is-open'); setTimeout(function(){ ov.remove(); }, 200); open = false; document.removeEventListener('keydown', onKey); }
+  function onKey(e){ if (e.key==='Escape'){ var ov=document.querySelector('.bbx-ov'); if (ov) close(ov); } }
+
+  function send(data){
+    if (!C.formUrl) return;
+    var body = new URLSearchParams();
+    for (var k in data) body.append(E[k], data[k]);
+    try { fetch(C.formUrl.replace(/viewform.*$/, 'formResponse'), {method:'POST', mode:'no-cors', body: body, keepalive: true}); } catch(e){}
+  }
+
+  function show(cart){
+    if (open || document.querySelector('.bbx-ov')) return;
+    open = true; markShown();
+    var sel = -1;
+    var ov = document.createElement('div');
+    ov.className = 'bbx-ov';
+    ov.innerHTML = '<div class="bbx" role="dialog" aria-modal="true" aria-labelledby="bbx-t">'
+      + '<div class="bbx-grab"></div><button type="button" class="bbx-x" aria-label="Zatvori">×</button>'
+      + '<h3 id="bbx-t">'+esc(C.title)+'</h3><p class="bbx-sub">'+esc(C.sub)+'</p>'
+      + '<div class="bbx-anon">🔒 Odgovor je potpuno anoniman</div>'
+      + '<div class="bbx-opts" role="radiogroup" aria-label="Razlog">'
+      + O.map(function(o,i){ return '<button type="button" class="bbx-opt" role="radio" aria-checked="false" data-i="'+i+'"><span class="e" aria-hidden="true">'+o[0]+'</span>'+o[1]+'<span class="r" aria-hidden="true"></span></button>'+(i===5?'<textarea class="drugo" hidden placeholder="Napiši šta te je sprečilo (nije obavezno)" aria-label="Šta te je sprečilo"></textarea>':''); }).join('')
+      + '</div><textarea class="opsti" placeholder="Hoćeš da dodaš nešto? (nije obavezno)" aria-label="Komentar"></textarea>'
+      + '<button type="button" class="bbx-btn" disabled>Pošalji odgovor</button><button type="button" class="bbx-no">Ne, hvala</button></div>';
+    document.body.appendChild(ov);
+    requestAnimationFrame(function(){ ov.classList.add('is-open'); });
+    document.addEventListener('keydown', onKey);
+    var box = ov.querySelector('.bbx'), btn = ov.querySelector('.bbx-btn'), drugo = ov.querySelector('.drugo'), opsti = ov.querySelector('.opsti');
+
+    ov.addEventListener('click', function(e){
+      if (e.target === ov || e.target.closest('.bbx-x') || e.target.closest('.bbx-no')) { close(ov); return; }
+      var o = e.target.closest('.bbx-opt');
+      if (o){
+        sel = +o.getAttribute('data-i');
+        ov.querySelectorAll('.bbx-opt').forEach(function(b){ b.setAttribute('aria-checked', String(b===o)); });
+        btn.disabled = false;
+        var isDrugo = sel===5;
+        if (isDrugo && opsti.value && !drugo.value) drugo.value = opsti.value;
+        drugo.hidden = !isDrugo; opsti.hidden = isDrugo;
+        if (isDrugo) drugo.focus({preventScroll:true});
+        return;
+      }
+      if (e.target.closest('.bbx-btn') && !e.target.closest('.bbx-back') && sel>=0){
+        var kom = (sel===5 ? drugo.value : opsti.value).trim();
+        send({
+          razlog: O[sel][1],
+          komentar: kom,
+          iznos: (cart.total_price/100).toFixed(2),
+          proizvodi: (cart.items||[]).map(function(it){ return it.product_title + ' x' + it.quantity; }).join(', '),
+          uredjaj: isMobile() ? 'telefon' : 'računar',
+          stranica: location.pathname
+        });
+        var hvala = kom ? 'Mnogo ti hvala na vremenu i na komentaru. Svaki pažljivo pročitamo, jer nam pomaže da Beobašta bude još bolja.' : 'Tvoj anonimni odgovor smo primili i pomaže nam da budemo bolji.';
+        var tip = tipFor(sel, cart);
+        box.innerHTML = '<div class="bbx-grab"></div><button type="button" class="bbx-x" aria-label="Zatvori">×</button>'
+          + '<div class="bbx-ok"><div class="big" aria-hidden="true">🙏</div><h3 id="bbx-t">Hvala ti!</h3><p class="bbx-sub" style="margin:0">'+hvala+'</p></div>'
+          + (tip ? '<div class="bbx-tip">'+tip+'</div>' : '<div style="height:18px"></div>')
+          + '<button type="button" class="bbx-btn bbx-back">Nazad u korpu</button>';
+        return;
+      }
+      if (e.target.closest('.bbx-back')){
+        close(ov);
+        var d = document.querySelector('cart-drawer');
+        if (d && typeof d.show === 'function') d.show(); else location.href = '/cart';
+        return;
+      }
+      var a = e.target.closest('[data-bbx-close]');
+      if (a){
+        close(ov);
+        if (a.hasAttribute('data-bbx-news')){ e.preventDefault(); var f = document.getElementById('salesmanago-signup-form-footer'); if (f) f.scrollIntoView({behavior:'smooth', block:'center'}); }
+      }
+    });
+  }
+
+  function tryShow(force){
+    if (open || (!force && (shownRecently() || Date.now()-t0 < MIN_MS || otherPopupOpen()))) return;
+    fetch('/cart.js', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(cart){
+      if (cart.item_count > 0 || force) show(cart);
+    }).catch(function(){});
+  }
+
+  if (q === 'show') { setTimeout(function(){ tryShow(true); }, 1500); }
+
+  document.addEventListener('mouseout', function(e){
+    if (!e.relatedTarget && e.clientY <= 5 && !isMobile()) tryShow(false);
+  });
+
+  var armed = false, armedHref = '';
+  function arm(){
+    if (armed || !isMobile() || shownRecently()) return;
+    fetch('/cart.js').then(function(r){ return r.json(); }).then(function(c){
+      if (c.item_count > 0 && !armed){ armed = true; armedHref = location.href; history.pushState({bbx:1}, '', location.href); }
+    }).catch(function(){});
+  }
+  ['touchend','click'].forEach(function(ev){ document.addEventListener(ev, function(){ setTimeout(arm, 300); }, {passive:true}); });
+  document.addEventListener('cart:change', function(){ setTimeout(arm, 300); });
+  window.addEventListener('popstate', function(){
+    if (!armed || location.href !== armedHref || (history.state && history.state.bbx)) return;
+    armed = false;
+    if (!shownRecently() && Date.now()-t0 >= MIN_MS) tryShow(false); else history.back();
+  });
+
+  var hiddenAt = 0;
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'hidden') hiddenAt = Date.now();
+    else if (hiddenAt && Date.now()-hiddenAt > 5000 && isMobile()) tryShow(false);
+  });
+})();
+</script>
+{%- endif -%}

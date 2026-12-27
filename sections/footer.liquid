@@ -28,6 +28,43 @@
   }
   .footer-newsletter__headline em { font-style: normal; color: #ddb957; }
   .footer-newsletter__footnote { font-size: 0.75rem; opacity: 0.7; margin: 0; }
+  {%- assign bb_link_cols = 0 -%}
+  {%- for b in section.blocks -%}{%- if b.type == 'links' -%}{%- assign bb_link_cols = bb_link_cols | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  #shopify-section-{{ section.id }} .footer__block--links .h6,
+  #shopify-section-{{ section.id }} .bb-ig__naslov {
+    color: #ddb957;
+    letter-spacing: 0.14em;
+    font-size: 0.875rem;
+  }
+  #shopify-section-{{ section.id }} .bb-ig { margin-top: 1.25rem; }
+  #shopify-section-{{ section.id }} .bb-ig__naslov { margin: 0 0 0.875rem; text-transform: uppercase; font-family: var(--heading-font-family); }
+  #shopify-section-{{ section.id }} .bb-ig__dugme {
+    display: inline-flex; align-items: center; gap: 0.625rem;
+    height: 3.25rem; padding: 0 1.375rem 0 1.125rem; border-radius: 30px;
+    background: #ddb957; color: #2f346e; font-weight: 700; font-size: 1.0625rem; text-decoration: none;
+    transition: opacity .2s;
+  }
+  #shopify-section-{{ section.id }} .bb-ig__dugme:hover { opacity: .88; }
+  #shopify-section-{{ section.id }} .bb-ig__dugme svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; }
+  #shopify-section-{{ section.id }} .footer__block-list {
+    display: grid; justify-content: stretch;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.25rem;
+  }
+  #shopify-section-{{ section.id }} .footer__block { max-width: none; }
+  #shopify-section-{{ section.id }} .footer__block--newsletter,
+  #shopify-section-{{ section.id }} .footer__block--text,
+  #shopify-section-{{ section.id }} .footer__block--app { grid-column: 1 / -1; max-width: none; }
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} .footer__block-list { grid-template-columns: repeat({{ bb_link_cols | at_least: 1 }}, minmax(0, 1fr)); gap: 3rem; }
+  }
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} .footer__block-list { grid-template-columns: minmax(0, 1.3fr) repeat({{ bb_link_cols | at_least: 1 }}, minmax(0, 1fr)); }
+    #shopify-section-{{ section.id }} .footer__block--newsletter { grid-column: auto; max-width: 22rem; }
+  }
+  #shopify-section-{{ section.id }} .footer__aside {
+    text-align: left; justify-content: start; justify-items: start;
+    border-top: 1px solid rgba(255,255,255,.15); padding-top: 1.5rem;
+  }
 </style>
 
 {%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5 -%}
@@ -124,6 +161,17 @@
 
                     {%- if block.settings.footnote != blank -%}
                       <p class="footer-newsletter__footnote">{{ block.settings.footnote }}</p>
+                    {%- endif -%}
+
+                    {%- assign bb_ig = settings.social_instagram | default: shop.brand.metafields.social_links.instagram -%}
+                    {%- if bb_ig != blank and block.settings.instagram_title != blank -%}
+                      <div class="bb-ig">
+                        <p class="bb-ig__naslov">{{ block.settings.instagram_title }}</p>
+                        <a class="bb-ig__dugme" href="{{ bb_ig }}" target="_blank" rel="noopener">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>
+                          <span>{{ block.settings.instagram_label | default: 'Instagram' | escape }}</span>
+                        </a>
+                      </div>
                     {%- endif -%}
                   </div>
 
@@ -379,6 +427,18 @@
           "id": "footnote",
           "label": "Napomena ispod forme",
           "default": "Bez spama. Odjava jednim klikom."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "instagram_title",
+          "label": "Instagram naslov",
+          "default": "Prati nas na Instagramu"
+        },
+        {
+          "type": "text",
+          "id": "instagram_label",
+          "label": "Instagram tekst na dugmetu",
+          "default": "@beobasta.rs"
         }
       ]
     }

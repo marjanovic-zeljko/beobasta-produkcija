@@ -37,37 +37,47 @@
             "title": "",
             "content": "<p>Ostavi mejl, kod ti stiže za nekoliko minuta u inbox.</p>",
             "headline": "Preuzmi poklon od <em>15% popusta</em> na prvu kupovinu",
-            "footnote": ""
+            "footnote": "",
+            "instagram_title": "Prati nas na Instagramu",
+            "instagram_label": "@beobasta.rs"
           }
         },
         "links": {
           "type": "links",
           "settings": {
-            "menu": "footer-menu-copy",
+            "menu": "futer-kupovina",
             "show_menu_title": true,
-            "menu_title": "Korisni linkovi"
+            "menu_title": "Kupovina"
           }
         },
-        "links_nFmfgA": {
+        "links_pomoc": {
           "type": "links",
-          "disabled": true,
           "settings": {
-            "menu": "footer-menu-copy",
+            "menu": "futer-pomoc",
             "show_menu_title": true,
-            "menu_title": "."
+            "menu_title": "Pomoć"
+          }
+        },
+        "links_pravne": {
+          "type": "links",
+          "settings": {
+            "menu": "futer-pravne-informacije",
+            "show_menu_title": true,
+            "menu_title": "Pravne informacije"
           }
         }
       },
       "block_order": [
         "newsletter",
         "links",
-        "links_nFmfgA"
+        "links_pomoc",
+        "links_pravne"
       ],
       "settings": {
         "hide_on_pages": "/pages/sveze-voce",
         "color_scheme": "scheme-ae558915-5869-4116-9f90-5c719a5836eb",
         "separate_section_with_border": false,
-        "show_social_media": true,
+        "show_social_media": false,
         "show_payment_icons": true,
         "show_country_selector": true,
         "show_country_name": true,

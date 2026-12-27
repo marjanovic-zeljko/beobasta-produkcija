@@ -65,7 +65,7 @@
           "type": "question",
           "settings": {
             "question": "<strong>Kako se vrši dostava smrznutih proizvoda?</strong>",
-            "answer": "<p>Smrznute proizvode dostavljamo <strong>isključivo našom dostavom</strong> na sledećim lokacijama:</p><p>Beograd</p><p>(opštine: Čukarica, Novi Beograd, Rakovica, Palilula, Savski venac, Stari grad, Surčin, Voždovac, Vračar, Zemun, Zvezdara)</p><p>Novi Sad</p><p>(uključujući Sremsku Kamenicu, Petrovaradin, Veternik, Futog)</p><p>Stari i Novi Banovci</p><p>Stara i Nova Pazova</p><p>Inđija</p><p>Pančevo</p><p>Mladenovac</p><p>Porudžbine van zone dostave koje sadrže smrznute proizvode ili sveže voće se automatski poništavaju. Smrznuti proizvodi su: domaće pite, hleb čistač, smrznuto voće i povrće, matični sok od celera i sladoledi.</p>"
+            "answer": "<p>Smrznute proizvode dostavljamo <strong>isključivo našom dostavom</strong> na sledećim lokacijama:</p><p>Beograd</p><p>(opštine: Čukarica, Novi Beograd, Rakovica, Palilula, Savski venac, Stari grad, Surčin, Voždovac, Vračar, Zemun, Zvezdara)</p><p>Novi Sad</p><p>(uključujući Sremsku Kamenicu, Petrovaradin, Veternik, Futog)</p><p>Stari i Novi Banovci</p><p>Stara i Nova Pazova</p><p>Inđija</p><p>Pančevo</p><p>Mladenovac</p><p>Porudžbine van zone dostave koje sadrže samo smrznute proizvode ili sveže voće se automatski poništavaju. Ako porudžbina sadrži i druge proizvode, njih šaljemo kurirskom službom BEX, a smrznute proizvode i sveže voće ne šaljemo. Smrznuti proizvodi su: domaće pite, hleb čistač, smrznuto voće i povrće, matični sok od celera i sladoledi.</p>"
           }
         },
         "question_iTy3q4": {

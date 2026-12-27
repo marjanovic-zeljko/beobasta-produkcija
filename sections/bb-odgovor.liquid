@@ -78,6 +78,8 @@
     return '';
   }
   var q = new URLSearchParams(location.search).get('r');
+  var kupacMejl = (new URLSearchParams(location.search).get('e') || '').trim()
+  if (!/^[^@\s$]+@[^@\s$]+\.[^@\s$]+$/.test(kupacMejl)) kupacMejl = ''
   var sel = SLUG.indexOf(q); if (sel < 0 && /^[0-5]$/.test(q||'')) sel = +q;
   box.innerHTML = '<h1 id="bbo-t">'+esc(C.title)+'</h1><p class="bbo-sub">'+esc(C.sub)+'</p>'
     + '<div class="bbo-opts" role="radiogroup" aria-label="Razlog">'
@@ -102,7 +104,7 @@
       var kom = (sel===5 ? drugo.value : opsti.value).trim();
       fetch('/cart.js',{credentials:'same-origin'}).then(function(x){ return x.json(); }).catch(function(){ return {total_price:0,items:[]}; }).then(function(cart){
         var tot = (cart.total_price||0)/100;
-        send({ razlog:O[sel][1], komentar:kom, iznos: tot ? tot.toFixed(2) : '', proizvodi:(cart.items||[]).map(function(it){ return it.product_title+' x'+it.quantity; }).join(', '), uredjaj: isMobile()?'telefon':'računar', stranica:'mejl-napustena-korpa' });
+        send({ razlog:O[sel][1], komentar:kom, iznos: tot ? tot.toFixed(2) : '', proizvodi:(cart.items||[]).map(function(it){ return it.product_title+' x'+it.quantity; }).join(', '), uredjaj: isMobile()?'telefon':'računar', stranica:'mejl-napustena-korpa' + (kupacMejl ? ' | ' + kupacMejl : '') });
         var hvala = kom ? 'Mnogo ti hvala na vremenu i na komentaru. Svaki pažljivo pročitamo, jer nam pomaže da Beobašta bude još bolja.' : C.hvala;
         var tip = tipFor(sel, tot);
         box.innerHTML = '<div class="bbo-ok"><div class="big" aria-hidden="true">🙏</div><h1 id="bbo-t">Hvala ti!</h1><p class="bbo-sub" style="margin:0">'+esc(hvala)+'</p></div>'

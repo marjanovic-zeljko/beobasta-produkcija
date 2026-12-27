@@ -543,7 +543,8 @@
           "new_window": "Otvara se u novom prozoru.",
           "external": "Otvara spoljni sajt.",
           "external_and_new_window": "Otvara spoljni sajt u novom prozoru."
-        }
+        },
+        "skip_to_content": "Pređi na sadržaj"
       },
       "payment_summary": {
         "free_label": "BESPLATNO"

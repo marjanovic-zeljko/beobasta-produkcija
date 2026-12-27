@@ -34,10 +34,10 @@
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "title": "Newsletter",
-            "content": "<p>Ostavi mejl i kod ti stiže odmah u inbox.</p>",
-            "headline": "Preuzmi <em>15% popusta</em> na prvu kupovinu",
-            "footnote": "Bez spama. Odjava jednim klikom."
+            "title": "",
+            "content": "<p>Ostavi mejl, kod ti stiže za nekoliko minuta u inbox.</p>",
+            "headline": "Preuzmi poklon od <em>15% popusta</em> na prvu kupovinu",
+            "footnote": ""
           }
         },
         "links": {

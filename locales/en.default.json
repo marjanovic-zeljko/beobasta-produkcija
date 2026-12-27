@@ -630,7 +630,8 @@
       },
       "shop_policies": {
         "shipping_policy": "Informacije u vezi transporta i dostave",
-        "privacy_policy": "Politika privatnosti"
+        "privacy_policy": "Politika privatnosti",
+        "terms_and_policies": "Uslovi i pravila"
       },
       "contact": {
         "contact_method_title": "Kontakt",

@@ -695,7 +695,8 @@
         "address_address1_postal_code_only": "Unesi ulicu i kućni broj",
         "address_street_name_blank": "Unesi naziv ulice",
         "address_street_number_blank": "Unesi kućni broj",
-        "address_line2_blank": "Unesi stan, sprat i sl."
+        "address_line2_blank": "Unesi stan, sprat i sl.",
+        "address_address2_blank": "Unesi stan, sprat i sl."
       },
       "wallets": {
         "errors": {

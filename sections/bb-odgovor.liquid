@@ -1,30 +1,33 @@
 {%- comment -%}
-  Stranica za odgovore iz mejla za napuštenu korpu (Manago). Link: /pages/zasto-nisi-zavrsio?r=dostava|kartica|smrznuto|cena|kasnije|drugo
+  Stranica za odgovore iz mejla za napuštenu korpu (Manago). Radi isto kao pop-up pri napuštanju korpe.
+  Link: /pages/zasto-nisi-zavrsio?r=dostava|kartica|smrznuto|cena|kasnije|drugo (taj odgovor je već označen).
   Odgovor ide u istu Google formu kao pop-up (podešavanja teme: Pop-up pri napuštanju korpe), kolona Stranica = mejl-napustena-korpa.
 {%- endcomment -%}
 <style>
-  .bbo{--n:rgb(47,52,110);--g:rgb(221,185,87);max-width:560px;margin:0 auto;padding:48px 20px 64px;color:#1c1c1c}
-  .bbo-card{background:#fff;border-top:4px solid var(--g);border-radius:4px;box-shadow:0 6px 30px rgba(0,0,0,.08);padding:34px 32px 28px}
-  .bbo h1{font-family:var(--heading-font-family);text-transform:uppercase;letter-spacing:.02em;font-weight:400;font-size:30px;line-height:1.12;margin:0 0 10px;color:var(--n);text-align:center}
-  .bbo-big{font-size:42px;text-align:center;margin-bottom:4px}
-  .bbo-sub{font-size:15px;line-height:1.55;color:#555;margin:0 0 16px;text-align:center}
-  .bbo-tip{background:#f4f4f8;padding:16px 18px;font-size:15px;line-height:1.55;margin:16px 0 18px;border-radius:8px}
+  .bbo{--n:rgb(47,52,110);max-width:540px;margin:0 auto;padding:40px 16px 60px;color:#1c1c1c;font-family:var(--text-font-family)}
+  .bbo *{box-sizing:border-box}
+  .bbo-card{background:#fff;border-top:4px solid rgb(221,185,87);border-radius:4px;box-shadow:0 6px 30px rgba(0,0,0,.08);padding:34px 36px 28px}
+  .bbo h1{font-family:var(--heading-font-family);text-transform:uppercase;letter-spacing:.02em;font-weight:400;font-size:27px;line-height:1.15;margin:0 0 8px;color:#1c1c1c}
+  .bbo-sub{font-size:14px;line-height:1.5;color:#555;margin:0 0 14px}
+  .bbo-opts{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+  .bbo-opt{display:flex;align-items:center;gap:12px;width:100%;border:1px solid #d9d9d9;padding:11px 14px;font:15px/1.3 var(--text-font-family);background:#fff;text-align:left;border-radius:10px;color:#1c1c1c;cursor:pointer;letter-spacing:0;text-transform:none}
+  .bbo-opt .e{font-size:18px;width:22px;text-align:center;flex:none}
+  .bbo-opt .r{margin-left:auto;width:18px;height:18px;border-radius:50%;border:1px solid #bbb;flex:none}
+  .bbo-opt[aria-checked=true]{border-color:var(--n);background:#f4f4f8;box-shadow:inset 0 0 0 1px var(--n)}
+  .bbo-opt[aria-checked=true] .r{border:5px solid var(--n)}
+  .bbo textarea{display:block;width:100%;border:1px solid #d9d9d9;padding:11px 13px;font:16px/1.4 var(--text-font-family);height:68px;resize:none;margin:0 0 14px;border-radius:0;color:#1c1c1c;background:#fff}
+  .bbo textarea[hidden]{display:none}
+  .bbo textarea.drugo{border:2px solid var(--n);margin:0 0 4px;height:76px;border-radius:10px}
+  .bbo-btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--n);color:#fff;border:0;border-radius:30px;padding:14px;font:400 14px/1.65 var(--text-font-family);text-transform:uppercase;letter-spacing:.18em;cursor:pointer}
+  .bbo-btn[disabled]{opacity:.35;cursor:default}
+  .bbo-ok{text-align:center}.bbo-ok .big{font-size:40px;margin-bottom:6px}
+  .bbo-tip{background:#f4f4f8;padding:14px 16px;text-align:left;font-size:14px;line-height:1.5;margin:14px 0 16px;border-radius:8px}
   .bbo-tip p{margin:0 0 8px}.bbo-tip p:last-child{margin:0}
   .bbo-tip a{color:var(--n);font-weight:600;text-decoration:underline}
   .bbo-bar{height:6px;background:#dfe0ea;border-radius:6px;margin-top:10px;overflow:hidden}.bbo-bar i{display:block;height:100%;background:rgb(48,122,7)}
-  .bbo textarea{width:100%;box-sizing:border-box;border:1px solid #d9d9d9;border-radius:10px;padding:12px 14px;font:inherit;font-size:15px;height:84px;resize:vertical;margin:0 0 10px}
-  .bbo-btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--n);color:#fff;border:0;border-radius:30px;padding:15px;font-size:14px;text-transform:uppercase;letter-spacing:.16em;cursor:pointer;text-decoration:none}
-  .bbo-btn.alt{background:#fff;color:var(--n);box-shadow:inset 0 0 0 2px var(--n);margin-bottom:10px}
-  .bbo-btn[disabled]{opacity:.5;cursor:default}
-  .bbo-chip{display:block;text-align:center;font-size:14px;color:var(--n);background:#f4f4f8;border-radius:20px;padding:8px 14px;margin:0 auto 14px;width:max-content;max-width:100%;box-sizing:border-box}
-  .bbo-skip{display:block;margin:12px auto 0;background:none;border:0;color:#555;font-size:14px;text-decoration:underline;cursor:pointer}
-  .bbo h1 + textarea{margin-top:8px}
-  .bbo-ok{font-size:14px;color:rgb(48,122,7);text-align:center;margin:0 0 12px}
-  .bbo-opt{display:flex;align-items:center;gap:12px;border:1px solid #dfe0ea;border-radius:12px;padding:14px 16px;margin:0 0 9px;font-size:15.5px;color:#1c1c1c;text-decoration:none}
-  .bbo-opt .e{font-size:19px;width:24px;text-align:center}.bbo-opt .t{flex:1}.bbo-opt .a{color:var(--n);font-size:20px}
-  @media (max-width:749px){.bbo{padding:24px 14px 40px}.bbo-card{padding:26px 20px 22px}.bbo h1{font-size:25px}}
+  @media (max-width:749px){.bbo{padding:20px 12px 40px}.bbo-card{padding:24px 20px 22px}.bbo h1{font-size:23px}.bbo-opts{gap:6px}.bbo-opt{padding:10px 14px}.bbo textarea{height:56px}}
 </style>
-<div class="bbo"><div class="bbo-card" id="bbo-box" aria-live="polite"></div></div>
+<div class="bbo"><div class="bbo-card" id="bbo-box" role="form" aria-labelledby="bbo-t"></div></div>
 <script>
 (function(){
   var C = {
@@ -32,8 +35,8 @@
     akcija: {{ settings.bbx_akcija | json }},
     prag1: {{ settings.bbx_prag_jeftinija | default: 2500 }},
     prag2: {{ settings.bbx_prag_besplatna | default: 6000 }},
-    pitanje: {{ section.settings.pitanje | json }},
-    pitanjeSub: {{ section.settings.pitanje_sub | json }},
+    title: {{ section.settings.pitanje | json }},
+    sub: {{ section.settings.pitanje_sub | json }},
     hvala: {{ section.settings.hvala | json }}
   };
   var E = {razlog:'entry.1402282936', komentar:'entry.198167586', iznos:'entry.332021266', proizvodi:'entry.98027939', uredjaj:'entry.1926036812', stranica:'entry.1827587557'};
@@ -53,9 +56,9 @@
   function tipFor(r, tot){
     if (r===0){
       var p1=C.prag1, p2=C.prag2;
+      if (tot >= p2) return '<p>🚚 <b>Tvoja dostava je već besplatna</b>, jer je korpa preko 6.000 RSD.</p>';
       var t = '<p>🚚 Dostava je <b>450 RSD</b>, za porudžbine od <b>2.500 RSD</b> samo <b>350 RSD</b>, a od <b>6.000 RSD</b> je <b>besplatna</b>.</p>';
       if (tot > 0){
-        if (tot >= p2) return '<p>🚚 <b>Tvoja dostava je već besplatna</b>, jer je korpa preko 6.000 RSD.</p>';
         if (tot < p1) t += '<p>U korpi imaš '+fmt(tot)+'. Do jeftinije dostave fali ti još <b>'+fmt(p1-tot)+'</b>, a do besplatne <b>'+fmt(p2-tot)+'</b>.</p>';
         else t += '<p>U korpi imaš '+fmt(tot)+'. Do besplatne dostave fali ti još <b>'+fmt(p2-tot)+'</b>.</p>';
         t += '<div class="bbo-bar"><i style="width:'+Math.min(100,tot/p2*100)+'%"></i></div>';
@@ -75,47 +78,39 @@
     return '';
   }
   var q = new URLSearchParams(location.search).get('r');
-  var r = SLUG.indexOf(q); if (r < 0 && /^[0-5]$/.test(q||'')) r = +q;
-  if (r < 0){
-    box.innerHTML = '<h1>'+esc(C.pitanje)+'</h1><p class="bbo-sub">'+esc(C.pitanjeSub)+'</p>'
-      + O.map(function(o,i){ return '<a class="bbo-opt" href="?r='+SLUG[i]+'"><span class="e" aria-hidden="true">'+o[0]+'</span><span class="t">'+o[1]+'</span><span class="a" aria-hidden="true">›</span></a>'; }).join('');
-    return;
-  }
-  fetch('/cart.js',{credentials:'same-origin'}).then(function(x){ return x.json(); }).catch(function(){ return {total_price:0,items:[]}; }).then(function(cart){
-    var tot = (cart.total_price||0)/100;
-    var base = { razlog:O[r][1], iznos: tot ? tot.toFixed(2) : '', proizvodi:(cart.items||[]).map(function(it){ return it.product_title+' x'+it.quantity; }).join(', '), uredjaj: isMobile()?'telefon':'računar', stranica:'mejl-napustena-korpa' };
-    var key = 'bbo-sent-'+SLUG[r], already = false;
-    try { already = sessionStorage.getItem(key)==='1'; } catch(e){}
-    var drugo = r===5;
-    if (!drugo && !already){ base.komentar=''; send(base); try{ sessionStorage.setItem(key,'1'); }catch(e){} }
-    var tip = tipFor(r, tot);
-    var sentDrugo = false;
-    function step2(withKom){
-      box.innerHTML = '<div class="bbo-big" aria-hidden="true">🙏</div><h1>Hvala ti!</h1><p class="bbo-sub">'
-        + esc(withKom ? 'Mnogo ti hvala na komentaru. Svaki pažljivo pročitamo.' : C.hvala) + '</p>'
-        + (tip ? '<div class="bbo-tip">'+tip+'</div>' : '')
-        + '<a class="bbo-btn" href="/cart">Vrati se u korpu</a>';
-      window.scrollTo({top:0,behavior:'smooth'});
+  var sel = SLUG.indexOf(q); if (sel < 0 && /^[0-5]$/.test(q||'')) sel = +q;
+  box.innerHTML = '<h1 id="bbo-t">'+esc(C.title)+'</h1><p class="bbo-sub">'+esc(C.sub)+'</p>'
+    + '<div class="bbo-opts" role="radiogroup" aria-label="Razlog">'
+    + O.map(function(o,i){ return '<button type="button" class="bbo-opt" role="radio" aria-checked="'+(i===sel)+'" data-i="'+i+'"><span class="e" aria-hidden="true">'+o[0]+'</span>'+o[1]+'<span class="r" aria-hidden="true"></span></button>'+(i===5?'<textarea class="drugo" '+(sel===5?'':'hidden ')+'placeholder="Napiši šta te je sprečilo (nije obavezno)" aria-label="Šta te je sprečilo"></textarea>':''); }).join('')
+    + '</div><textarea class="opsti" '+(sel===5?'hidden ':'')+'placeholder="Hoćeš da dodaš nešto? (nije obavezno)" aria-label="Komentar"></textarea>'
+    + '<button type="button" class="bbo-btn" id="bbo-s"'+(sel<0?' disabled':'')+'>Pošalji odgovor</button>';
+  var drugo = box.querySelector('textarea.drugo'), opsti = box.querySelector('textarea.opsti'), btn = document.getElementById('bbo-s');
+  box.addEventListener('click', function(e){
+    var o = e.target.closest('.bbo-opt');
+    if (o){
+      sel = +o.getAttribute('data-i');
+      box.querySelectorAll('.bbo-opt').forEach(function(b){ b.setAttribute('aria-checked', String(b===o)); });
+      btn.disabled = false;
+      var isDrugo = sel===5;
+      if (isDrugo && opsti.value && !drugo.value) drugo.value = opsti.value;
+      drugo.hidden = !isDrugo; opsti.hidden = isDrugo;
+      if (isDrugo) drugo.focus({preventScroll:true});
+      return;
     }
-    box.innerHTML = '<div class="bbo-chip">'+O[r][0]+' '+esc(O[r][1])+'</div>'
-      + '<h1>'+(drugo ? 'Šta te je sprečilo?' : 'Hoćeš nešto da dodaš?')+'</h1>'
-      + '<textarea id="bbo-k" placeholder="'+(drugo?'Napiši u par reči':'Napiši u par reči (nije obavezno)')+'" aria-label="Komentar"></textarea>'
-      + '<button type="button" class="bbo-btn" id="bbo-s">Pošalji komentar</button>'
-      + '<button type="button" class="bbo-skip" id="bbo-p">Preskoči</button>';
-    var k = document.getElementById('bbo-k');
-    document.getElementById('bbo-s').addEventListener('click', function(){
-      var v = k.value.trim();
-      if (!v) { k.focus(); return; }
-      var d = {}; for (var x in base) d[x]=base[x];
-      d.komentar = v;
-      if (!drugo) d.stranica = 'mejl-napustena-korpa (komentar)';
-      send(d); sentDrugo = true;
-      step2(true);
-    });
-    document.getElementById('bbo-p').addEventListener('click', function(){
-      if (drugo && !already && !sentDrugo){ var d = {}; for (var x in base) d[x]=base[x]; d.komentar=''; send(d); try{ sessionStorage.setItem(key,'1'); }catch(e){} }
-      step2(false);
-    });
+    if (e.target.closest('#bbo-s') && sel >= 0){
+      btn.disabled = true;
+      var kom = (sel===5 ? drugo.value : opsti.value).trim();
+      fetch('/cart.js',{credentials:'same-origin'}).then(function(x){ return x.json(); }).catch(function(){ return {total_price:0,items:[]}; }).then(function(cart){
+        var tot = (cart.total_price||0)/100;
+        send({ razlog:O[sel][1], komentar:kom, iznos: tot ? tot.toFixed(2) : '', proizvodi:(cart.items||[]).map(function(it){ return it.product_title+' x'+it.quantity; }).join(', '), uredjaj: isMobile()?'telefon':'računar', stranica:'mejl-napustena-korpa' });
+        var hvala = kom ? 'Mnogo ti hvala na vremenu i na komentaru. Svaki pažljivo pročitamo, jer nam pomaže da Beobašta bude još bolja.' : C.hvala;
+        var tip = tipFor(sel, tot);
+        box.innerHTML = '<div class="bbo-ok"><div class="big" aria-hidden="true">🙏</div><h1 id="bbo-t">Hvala ti!</h1><p class="bbo-sub" style="margin:0">'+esc(hvala)+'</p></div>'
+          + (tip ? '<div class="bbo-tip">'+tip+'</div>' : '<div style="height:18px"></div>')
+          + '<a class="bbo-btn" href="/cart">Nazad u korpu</a>';
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    }
   });
 })();
 </script>
@@ -123,9 +118,9 @@
 {
   "name": "Odgovor iz mejla (korpa)",
   "settings": [
-    { "type": "text", "id": "pitanje", "label": "Naslov kad nema izabranog odgovora", "default": "Nešto te je zaustavilo?" },
-    { "type": "text", "id": "pitanje_sub", "label": "Podnaslov", "default": "Reci nam jednim klikom zašto nisi završio porudžbinu." },
-    { "type": "textarea", "id": "hvala", "label": "Tekst zahvalnice", "default": "Tvoj odgovor smo primili i pomaže nam da Beobašta bude još bolja." }
+    { "type": "text", "id": "pitanje", "label": "Naslov", "default": "Zašto nisi završio porudžbinu?" },
+    { "type": "text", "id": "pitanje_sub", "label": "Podnaslov", "default": "Jedan klik nam mnogo pomaže da Beobašta bude bolja." },
+    { "type": "textarea", "id": "hvala", "label": "Tekst zahvalnice", "default": "Tvoj odgovor smo primili i pomaže nam da budemo bolji." }
   ]
 }
 {% endschema %}

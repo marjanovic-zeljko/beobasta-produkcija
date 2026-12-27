@@ -32,6 +32,86 @@
     }
   </style>
 
+  {%- if section.settings.style == 'marquee' -%}
+  <style>
+    #shopify-section-{{ section.id }} .bb-marquee {
+      --bb-marquee-bg: {{ section.settings.marquee_background }};
+      --bb-marquee-text: {{ section.settings.marquee_text_color }};
+      --bb-marquee-icon-bg: {{ section.settings.marquee_icon_background }};
+      --bb-marquee-icon: {{ section.settings.marquee_icon_color }};
+      background: var(--bb-marquee-bg);
+      color: var(--bb-marquee-text);
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      min-height: 34px;
+    }
+    #shopify-section-{{ section.id }} .bb-marquee__track {
+      display: flex;
+      width: max-content;
+      animation: bb-marquee-{{ section.id }} {{ section.settings.marquee_speed }}s linear infinite;
+    }
+    #shopify-section-{{ section.id }} .bb-marquee:hover .bb-marquee__track { animation-play-state: paused; }
+    #shopify-section-{{ section.id }} .bb-marquee__group { display: flex; flex-shrink: 0; }
+    #shopify-section-{{ section.id }} .bb-marquee__item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6em;
+      margin: 0;
+      margin-inline-end: 3.5em;
+      font-size: var(--announcement-bar-font-size);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      word-spacing: 0.15em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: inherit;
+    }
+    #shopify-section-{{ section.id }} .bb-marquee__item a { color: inherit; }
+    #shopify-section-{{ section.id }} .bb-marquee__icon {
+      width: 1.1em;
+      height: 1.1em;
+      flex-shrink: 0;
+      display: block;
+    }
+    @keyframes bb-marquee-{{ section.id }} {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media screen and (min-width: 999px) {
+      #shopify-section-{{ section.id }} .bb-marquee { min-height: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #shopify-section-{{ section.id }} .bb-marquee__track { animation: none; }
+    }
+  </style>
+
+  <height-observer variable="announcement-bar">
+    <div class="bb-marquee">
+      <div class="bb-marquee__track">
+        {%- for copy in (1..2) -%}
+          <div class="bb-marquee__group"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+            {%- for repeat in (1..4) -%}
+              {%- for block in section.blocks -%}
+                <p class="bb-marquee__item heading"{% if copy == 1 and repeat == 1 %} {{ block.shopify_attributes }}{% else %} aria-hidden="true"{% endif %}>
+                  {%- if section.settings.marquee_show_icon -%}
+                    <svg class="bb-marquee__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect width="20" height="20" rx="5" fill="var(--bb-marquee-icon-bg)"/><path d="M5.6 10.4l2.9 2.9 5.9-6.4" fill="none" stroke="var(--bb-marquee-icon)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {%- endif -%}
+                  <span>{{- block.settings.text -}}</span>
+                </p>
+              {%- endfor -%}
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </height-observer>
+
+  <script>
+    document.documentElement.style.setProperty('--announcement-bar-height', `${document.getElementById('shopify-section-{{ section.id }}').clientHeight.toFixed(2)}px`);
+  </script>
+  {%- else -%}
   <height-observer variable="announcement-bar">
     <div class="announcement-bar color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
       {%- assign carousel_id = 'carousel-' | append: section.id -%}
@@ -65,6 +145,7 @@
   <script>
     document.documentElement.style.setProperty('--announcement-bar-height', `${document.getElementById('shopify-section-{{ section.id }}').clientHeight.toFixed(2)}px`);
   </script>
+  {%- endif -%}
 {%- endif -%}
 
 {% schema %}
@@ -73,7 +154,9 @@
   "class": "shopify-section--announcement-bar",
   "limit": 1,
   "enabled_on": {
-    "groups": ["header"]
+    "groups": [
+      "header"
+    ]
   },
   "tag": "aside",
   "max_blocks": 5,
@@ -137,6 +220,72 @@
       "unit": "px",
       "label": "t:sections.announcement_bar.mobile_text_size",
       "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Stil trake"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Prikaz poruka",
+      "options": [
+        {
+          "value": "carousel",
+          "label": "Slajder (jedna po jedna poruka)"
+        },
+        {
+          "value": "marquee",
+          "label": "Klizna traka (poruke stalno klize)"
+        }
+      ],
+      "default": "carousel"
+    },
+    {
+      "type": "checkbox",
+      "id": "marquee_show_icon",
+      "label": "Ikonica sa čekiranjem ispred poruke",
+      "default": true,
+      "visible_if": "{{ section.settings.style == 'marquee' }}"
+    },
+    {
+      "type": "color",
+      "id": "marquee_background",
+      "label": "Boja pozadine trake",
+      "default": "#ddb957",
+      "visible_if": "{{ section.settings.style == 'marquee' }}"
+    },
+    {
+      "type": "color",
+      "id": "marquee_text_color",
+      "label": "Boja teksta",
+      "default": "#2f346e",
+      "visible_if": "{{ section.settings.style == 'marquee' }}"
+    },
+    {
+      "type": "color",
+      "id": "marquee_icon_background",
+      "label": "Boja ikonice",
+      "default": "#2f346e",
+      "visible_if": "{{ section.settings.style == 'marquee' }}"
+    },
+    {
+      "type": "color",
+      "id": "marquee_icon_color",
+      "label": "Boja čekiranja",
+      "default": "#ddb957",
+      "visible_if": "{{ section.settings.style == 'marquee' }}"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "sec",
+      "label": "Trajanje jednog kruga (manje = brže)",
+      "default": 40,
+      "visible_if": "{{ section.settings.style == 'marquee' }}"
     }
   ],
   "presets": [
@@ -148,7 +297,7 @@
           "settings": {
             "text": "Announce something here"
           }
-        }  
+        }
       ]
     }
   ]

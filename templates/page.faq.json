@@ -37,7 +37,7 @@
           "type": "question",
           "settings": {
             "question": "<strong>Koliko traje dostava od momenta naručivanja?</strong>",
-            "answer": "<p>Vreme isporuke zavisi od lokacije i načina dostave.</p><p><strong>Beograd:<br/></strong>Porudžbine za Beograd isporučuju se u roku od 3 dana.</p><p><strong>Ostala mesta u zoni dostave:<br/></strong>Rok isporuke je 7 dana.</p><p><strong>Van zone dostave (BEX):<br/></strong>Porudžbinu šaljemo prvog sledećeg radnog dana, a kurir je isporučuje narednog radnog dana. Porudžbine primljene u petak, subotu ili nedelju šaljemo u ponedeljak.</p><p><strong>Novi Sad:<br/></strong>Dostava za Novi Sad se organizuje jednom ili dva puta sedmično.</p><p>Za sezonske sveže proizvode rok može biti nešto duži, u zavisnosti od dana berbe, ali isporuka se uvek obavlja u najkraćem mogućem roku.</p>"
+            "answer": "<p>Vreme isporuke zavisi od lokacije i načina dostave.</p><p><strong>Beograd:<br/></strong>Porudžbine za Beograd isporučuju se u roku od 3 dana.</p><p><strong>Ostala mesta u zoni dostave (Novi Sad i okolina, Pančevo, Inđija, Stara i Nova Pazova, Stari i Novi Banovci, Mladenovac):<br/></strong>Dostavu organizujemo jednom ili dva puta sedmično.</p><p><strong>Van zone dostave (BEX):<br/></strong>Porudžbinu šaljemo prvog sledećeg radnog dana, a kurir je isporučuje narednog radnog dana. Porudžbine primljene u petak, subotu ili nedelju šaljemo u ponedeljak.</p><p>Za sezonske sveže proizvode rok može biti nešto duži, u zavisnosti od dana berbe, ali isporuka se uvek obavlja u najkraćem mogućem roku.</p>"
           }
         },
         "question_QTWUxJ": {

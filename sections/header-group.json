@@ -16,6 +16,7 @@
       "blocks": {
         "message_XxtWTN": {
           "type": "message",
+          "disabled": true,
           "settings": {
             "text": "🎄 Novogodišnji popust -25% na sve proizvode je počeo!"
           }

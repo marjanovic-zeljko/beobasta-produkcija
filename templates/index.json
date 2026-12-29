@@ -15,8 +15,8 @@
         "slide-1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/cover-smrznuto-voce-desktop.jpg",
-            "mobile_image": "shopify://shop_images/cover-smrznuto-voce-mobilni-v2.jpg",
+            "image": "shopify://shop_images/cover-smrznuto-voce-desktop-v3.jpg",
+            "mobile_image": "shopify://shop_images/cover-smrznuto-voce-mobilni-v3.jpg",
             "subheading": "",
             "title": "",
             "mobile_text_position": "place-self-end-center text-center",

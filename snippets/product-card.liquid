@@ -160,6 +160,37 @@ Supported variables
     height: 220px;
     opacity: 1;
   }
+  /* BB teget dugme */
+  .button--add-to-cart,
+  .button--view-details {
+    font-family: var(--text-font-family);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    text-transform: uppercase;
+    box-shadow: none;
+    border: 1.5px solid #2f346e;
+    border-radius: 30px;
+  }
+  .button--add-to-cart { background-color: transparent; }
+  .button--view-details { background-color: transparent; }
+  .button--add-to-cart .text,
+  .button--view-details .text { color: #2f346e; }
+  .button--add-to-cart svg,
+  .button--view-details svg { fill: #2f346e; }
+  .button--add-to-cart .circle,
+  .button--view-details .circle { background-color: #2f346e; }
+  .button--add-to-cart:hover,
+  .button--view-details:hover { border-color: #2f346e; border-radius: 30px; }
+  .button--add-to-cart:active,
+  .button--view-details:active { box-shadow: 0 0 0 3px rgba(47,52,110,.25); }
+  .button--add-to-cart .arr-1, .button--add-to-cart .arr-2,
+  .button--view-details .arr-1, .button--view-details .arr-2 { display: none !important; }
+  .button--add-to-cart .text, .button--view-details .text,
+  .button--add-to-cart:hover .text, .button--view-details:hover .text { transform: none !important; }
+  .button--add-to-cart:hover .text, .button--view-details:hover .text { color: #fff; }
+  .button--add-to-cart, .button--view-details { justify-content: center; padding-left: 16px; padding-right: 16px; }
 </style>
 
 <product-card class="product-card" {% if reveal %}reveal-on-scroll="true"{% endif %} handle="{{ product.handle | escape }}">

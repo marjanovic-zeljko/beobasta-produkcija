@@ -1,6 +1,6 @@
 {%- comment -%}
-  Napomena za smrznute proizvode, odmah iznad dugmeta Dodaj u korpu i ispod Fast Bundle opcija
-  (aplikacija ih ubacuje pre product-form). Ranije zaseban liquid blok u sablonima product i product.caj.
+  Napomena za smrznute proizvode, odmah ispod dugmeta Dodaj u korpu
+  (poziva se iz buy-buttons). Ranije zaseban liquid blok u sablonima product i product.caj.
 {%- endcomment -%}
 {%- if request.page_type == 'product' and section.id contains 'main' -%}
   {%- liquid

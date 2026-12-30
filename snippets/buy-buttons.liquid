@@ -101,7 +101,6 @@ Supported variables
           </gift-card-recipient>
         {%- endif -%}
 
-        {%- render 'bb-iznad-dugmeta', product: product -%}
         {%- unless suppress_buy_buttons_bundle_pdp -%}
           <buy-buttons class="buy-buttons {% if show_payment_button %}buy-buttons--has-dynamic{% endif %}" form="{{ form_id }}">
             {%- if product.selected_or_first_available_variant.available == false or show_payment_button and atc_button_background == blank and atc_button_text_color == blank -%}
@@ -133,6 +132,8 @@ Supported variables
             {%- endif -%}
           </buy-buttons>
         {%- endunless -%}
+
+        {%- render 'bb-iznad-dugmeta', product: product -%}
       </div>
       {%- endif -%}
     {%- endform -%}

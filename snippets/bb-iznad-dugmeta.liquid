@@ -1,0 +1,25 @@
+{%- comment -%}
+  Napomena za smrznute proizvode, odmah iznad dugmeta Dodaj u korpu i ispod Fast Bundle opcija
+  (aplikacija ih ubacuje pre product-form). Ranije zaseban liquid blok u sablonima product i product.caj.
+{%- endcomment -%}
+{%- if request.page_type == 'product' and section.id contains 'main' -%}
+  {%- liquid
+    assign bb_fr = product.metafields.custom.is_fresh
+    assign bb_su = product.metafields.custom.sveze_ubrano
+    assign bb_fz = product.metafields.custom.is_frozen
+    assign bb_show = false
+    if bb_fz == true or bb_fz == 'true' or bb_fz.value == true
+      assign bb_show = true
+    endif
+    if bb_fr == true or bb_fr == 'true' or bb_fr.value == true or bb_su == true or bb_su == 'true' or bb_su.value == true
+      assign bb_show = false
+    endif
+    if template.suffix == 'landing' or template.suffix == 'pre-order'
+      assign bb_show = false
+    endif
+  -%}
+  {%- if bb_show -%}
+    {%- render 'bb-napomena-smrznuto', product: product -%}
+    <style>.product-info product-form .bb-frozen-note { margin: 0; }</style>
+  {%- endif -%}
+{%- endif -%}
